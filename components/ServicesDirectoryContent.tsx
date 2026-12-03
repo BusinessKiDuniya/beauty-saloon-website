@@ -1,18 +1,36 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Phone } from "lucide-react";
+import { ArrowRight, Clock, Phone, Search, X } from "lucide-react";
 import BookButton from "@/components/BookButton";
 import { useClient } from "@/context/ClientContext";
 import { serviceCategories as defaultCategories, businessInfo as defaultBusinessInfo } from "@/data/siteData";
 
 export default function ServicesDirectoryContent() {
   const { client } = useClient();
+  const [searchQuery, setSearchQuery] = useState("");
   const categories = client?.services?.length ? client.services : defaultCategories;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
   const info = client?.businessInfo || defaultBusinessInfo;
+
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+  const visibleCategories = trimmedQuery
+    ? categories.filter(
+        (cat) =>
+          cat.title.toLowerCase().includes(trimmedQuery) ||
+          cat.subtitle.toLowerCase().includes(trimmedQuery) ||
+          cat.description.toLowerCase().includes(trimmedQuery) ||
+          cat.serviceGroups.some((g) =>
+            g.items.some(
+              (item) =>
+                item.name.toLowerCase().includes(trimmedQuery) ||
+                item.description.toLowerCase().includes(trimmedQuery)
+            )
+          )
+      )
+    : categories;
 
   return (
     <div className="py-12 sm:py-20 lg:py-24 space-y-16 sm:space-y-24">
@@ -26,11 +44,35 @@ export default function ServicesDirectoryContent() {
           <span className="italic text-[#2B4035] font-light">Your Natural Rhythm.</span>
         </h1>
         <p className="text-sm sm:text-base text-[#5C5E58] leading-relaxed max-w-2xl mx-auto">
-          Every service at {shortName} is crafted with intention—pairing sustainable, botanical formulations with advanced technical precision to support your long-term health and beauty.
+          Every service at {shortName} is crafted with intention—pairing sustainable, botanical formulations with advanced technical precision. Sample INR rates are inclusive of applicable GST.
         </p>
 
-        {/* Quick Category Navigation Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-8">
+        {/* Search & Quick Category Navigation Pills */}
+        <div className="max-w-md mx-auto pt-6">
+          <div className="relative">
+            <Search className="w-4 h-4 text-[#5C5E58] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search treatments (e.g., Balayage, Kansa, Gel-X, Bridal)..."
+              aria-label="Search salon services"
+              className="w-full bg-[#FFFDF8] border border-[#DACFC2] rounded-full pl-10 pr-10 py-2.5 text-xs sm:text-sm text-[#292A27] focus:outline-none focus:border-[#2B4035] shadow-xs"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5C5E58] hover:text-[#292A27] p-1 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-5">
           {categories.map((cat) => (
             <a
               key={cat.id}
@@ -45,7 +87,20 @@ export default function ServicesDirectoryContent() {
 
       {/* Main Categories Walkthrough */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 sm:space-y-28">
-        {categories.map((cat, idx) => {
+        {visibleCategories.length === 0 ? (
+          <div className="text-center py-12 bg-[#FFFDF8] rounded-3xl border border-[#EDE7DD] space-y-3">
+            <p className="font-serif text-2xl text-[#292A27]">
+              No treatments matched &ldquo;{searchQuery}&rdquo;
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="px-5 py-2 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold cursor-pointer"
+            >
+              Show all categories
+            </button>
+          </div>
+        ) : visibleCategories.map((cat, idx) => {
           const isReversed = idx % 2 === 1;
 
           return (

@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Calendar, ArrowRight, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
+import { Calendar, ChevronDown, ChevronUp } from "lucide-react";
 import { InstagramIcon } from "@/components/SocialIcons";
-import { TeamMember, businessInfo } from "@/data/siteData";
+import { TeamMember } from "@/data/siteData";
 import { useClient } from "@/context/ClientContext";
 
 interface TeamCardProps {
@@ -13,8 +13,8 @@ interface TeamCardProps {
 
 export default function TeamCard({ member }: TeamCardProps) {
   const [showFullBio, setShowFullBio] = useState(false);
-  const { client } = useClient();
-  const shortName = client?.shortName || "Prana";
+  const { client, openBookingModal } = useClient();
+  const shortName = client?.shortName || "Demo Salon";
 
   return (
     <div className="bg-[#FFFDF8] rounded-2xl overflow-hidden border border-[#EDE7DD] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
@@ -93,15 +93,15 @@ export default function TeamCard({ member }: TeamCardProps) {
             <span className="text-[11px] text-[#A8B39F]">{shortName} Artist</span>
           )}
 
-          <span
-            role="button"
-            aria-disabled="true"
-            className="px-3.5 py-1.5 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm pointer-events-auto select-none booking-disabled-cursor opacity-95"
-            title="Online appointment booking opening soon"
+          <button
+            type="button"
+            onClick={() => openBookingModal({ artist: member.id })}
+            className="px-3.5 py-1.5 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
+            title={`Request demo appointment with ${member.name}`}
           >
             <Calendar className="w-3 h-3 text-[#B5A18D]" />
-            <span>Book with {member.name.split(" ")[0]}</span>
-          </span>
+            <span>Book Appointment</span>
+          </button>
         </div>
       </div>
     </div>

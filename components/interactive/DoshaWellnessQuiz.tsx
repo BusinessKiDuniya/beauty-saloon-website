@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Sparkles, Wind, Flame, Mountain, RotateCcw, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Sparkles, Wind, Flame, Mountain, RotateCcw, CheckCircle2 } from "lucide-react";
 import BookButton from "@/components/BookButton";
 
 interface DoshaResult {
@@ -31,8 +31,8 @@ export default function DoshaWellnessQuiz() {
         recommendedHerbs: ["Organic Neem", "Cucumber Hydrosol", "Rosewater", "Cooling Coconut Taila"],
         recommendedTreatments: [
           { name: "Intensive Healing Neem Facial", href: "/services/skincare" },
-          { name: "Low-Tox Balayage with Surface Pure Color", href: "/services/hair" },
-          { name: "Dazzle Dry 5-Minute Non-Toxic Manicure", href: "/services/nails" }
+          { name: "Low-Tox Balayage with Botanical Colour", href: "/services/hair" },
+          { name: "9-Free 5-Minute Non-Toxic Manicure", href: "/services/nails" }
         ],
         description:
           "Your skin and scalp flourish when cooled and gently shielded from high heat. Avoid harsh bleaches or heavy occlusive oils. Our clean formulations ensure luminous tone without stinging, flushing, or scalp sensitivity."
@@ -61,15 +61,15 @@ export default function DoshaWellnessQuiz() {
       dosha: "Vata",
       elements: "Air & Ether",
       title: "The Air Constitution • Delicate & Moisture-Seeking",
-      qualities: "Naturally wavy/fine hair, dry scalp in Colorado climate, prone to frizz and stress knots.",
+      qualities: "Naturally wavy/fine hair, dry scalp in AC & seasonal shifts, prone to frizz and stress knots.",
       recommendedHerbs: ["Gotu Kola", "Warm Mahanarayan Sesame Oil", "Argan & Marula Lipids", "Ashwagandha"],
       recommendedTreatments: [
-        { name: "Signature Ayurveda Massage with Warm Herbal Oils", href: "/services/massage" },
+        { name: "Signature Abhyanga Massage with Warm Herbal Oils", href: "/services/massage" },
         { name: "Deep Moisture Balayage with Bond Restorer", href: "/services/hair" },
         { name: "Warm Paraffin Deep Hydration Pedicure", href: "/services/nails" }
       ],
       description:
-        "Colorado dry air depletes Vata energy first, causing hair brittleness and cuticle roughness. Your ideal sanctuary experience centers on grounding warmth, rich lipid replenishment, and soothing scalp acupressure."
+        "Air conditioning and seasonal shifts deplete Vata energy first, causing hair brittleness and cuticle roughness. Your ideal sanctuary experience centres on grounding warmth, rich lipid replenishment, and soothing scalp acupressure."
     };
   };
 
@@ -121,7 +121,7 @@ export default function DoshaWellnessQuiz() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { id: "vata", label: "Dry, wavy/curly, frizzy, or prone to Colorado static", icon: Wind, dosha: "Vata" },
+                { id: "vata", label: "Dry, wavy/curly, frizzy, or prone to flyaways", icon: Wind, dosha: "Vata" },
                 { id: "pitta", label: "Fine to medium, heat-sensitive, prone to redness", icon: Flame, dosha: "Pitta" },
                 { id: "kapha", label: "Thick, coarse, heavy, or gets oily at the roots quickly", icon: Mountain, dosha: "Kapha" }
               ].map((opt) => {

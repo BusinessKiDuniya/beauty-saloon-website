@@ -1,4 +1,4 @@
-export const DEFAULT_CLIENT_ID = "prana";
+export const DEFAULT_CLIENT_ID = "demo-salon";
 
 export const DAYS_OF_WEEK = [
   "Sunday",

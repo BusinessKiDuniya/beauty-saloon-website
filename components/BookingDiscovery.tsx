@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, User, Sparkles, ArrowRight, ExternalLink, Phone } from "lucide-react";
+import { Calendar, ArrowRight, Phone, MessageCircle } from "lucide-react";
 import { useClient } from "@/context/ClientContext";
 import {
   businessInfo as defaultBusinessInfo,
@@ -13,20 +13,18 @@ export default function BookingDiscovery() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedStylist, setSelectedStylist] = useState("any");
   const [selectedDay, setSelectedDay] = useState("any");
-  const { client } = useClient();
+  const { client, openBookingModal } = useClient();
 
   const services = client?.services?.length ? client.services : defaultServiceCategories;
   const team = client?.team?.length ? client.team : defaultTeamMembers;
   const info = client?.businessInfo || defaultBusinessInfo;
+  const whatsappDigits = info.phone.replace(/\D/g, "");
 
   const days = [
-    { value: "any", label: "Any Day" },
-    { value: "monday", label: "Monday (9am – 8pm)" },
-    { value: "wednesday", label: "Wednesday (10am – 8pm)" },
-    { value: "thursday", label: "Thursday (9am – 8pm)" },
-    { value: "friday", label: "Friday (9am – 8pm)" },
-    { value: "saturday", label: "Saturday (9am – 6pm)" },
-    { value: "sunday", label: "Sunday (9am – 6pm)" }
+    { value: "any", label: "Any Open Day" },
+    ...info.hours
+      .filter((h) => h.isOpen)
+      .map((h) => ({ value: h.day, label: `${h.day} (${h.hours})` }))
   ];
 
   return (
@@ -39,13 +37,21 @@ export default function BookingDiscovery() {
               Schedule Your Appointment
             </h3>
           </div>
-          <div className="text-xs text-[#5C5E58] flex items-center gap-2">
-            <span>Prefer to call or text?</span>
+          <div className="text-xs text-[#5C5E58] flex items-center gap-3 flex-wrap">
+            <span>Prefer to call or WhatsApp?</span>
             <a
               href={`tel:${info.phone}`}
               className="text-[#2B4035] font-semibold hover:underline inline-flex items-center gap-1"
             >
               <Phone className="w-3 h-3" /> {info.displayPhone}
+            </a>
+            <a
+              href={`https://wa.me/${whatsappDigits}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2B4035] font-semibold hover:underline inline-flex items-center gap-1"
+            >
+              <MessageCircle className="w-3 h-3" /> WhatsApp
             </a>
           </div>
         </div>
@@ -132,10 +138,15 @@ export default function BookingDiscovery() {
           <div>
             <button
               type="button"
-              aria-disabled="true"
-              onClick={(e) => e.preventDefault()}
-              className="w-full bg-[#2B4035] text-[#FFFDF8] rounded-xl px-5 py-3 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow opacity-95 pointer-events-auto select-none booking-disabled-cursor"
-              title="Online appointment booking opening soon"
+              onClick={() =>
+                openBookingModal({
+                  service: selectedCategory === "all" ? undefined : selectedCategory,
+                  artist: selectedStylist === "any" ? undefined : selectedStylist,
+                  day: selectedDay === "any" ? undefined : selectedDay
+                })
+              }
+              className="w-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] rounded-xl px-5 py-3 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition-all cursor-pointer"
+              title="Open demo appointment request"
             >
               <Calendar className="w-4 h-4 text-[#B5A18D]" />
               <span>Continue to Book</span>
@@ -145,11 +156,11 @@ export default function BookingDiscovery() {
         </div>
 
         <div className="mt-3 pt-2 text-[11px] text-[#A8B39F] flex items-center justify-between flex-wrap gap-2">
-          <span>Appointments opening soon • Call or text (303) 304-8077 for inquiries</span>
+          <span>Demo booking preview • Call or WhatsApp {info.displayPhone} for inquiries</span>
           <span className="hidden sm:inline text-[#5C5E58]">•</span>
-          <span>Centennial, CO (Arapahoe Rd)</span>
+          <span>{info.address.city}, {info.address.state}</span>
           <span className="hidden sm:inline text-[#5C5E58]">•</span>
-          <span>Free consultation with every appointment</span>
+          <span>Complimentary consultation with every appointment</span>
         </div>
       </div>
     </section>

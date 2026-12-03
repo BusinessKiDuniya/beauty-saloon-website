@@ -57,7 +57,7 @@ export default function HeroSection({ hero, shortName }: HeroSectionProps) {
             <div className="pt-4 border-t border-[#EDE7DD] flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#5C5E58]">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2B4035]" />
-                <span>Vidal Sassoon & Paul Mitchell Trained</span>
+                <span>Certified Sample Salon Specialists</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2B4035]" />
@@ -74,7 +74,7 @@ export default function HeroSection({ hero, shortName }: HeroSectionProps) {
           <div className="lg:col-span-6 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Primary Large Image */}
-              <div className="relative h-[440px] sm:h-[540px] rounded-3xl overflow-hidden shadow-2xl border border-[#EDE7DD]">
+              <div className="relative h-[340px] sm:h-[460px] lg:h-[540px] rounded-3xl overflow-hidden shadow-2xl border border-[#EDE7DD]">
                 <Image
                   src={hero.heroImage}
                   alt={`${shortName} Salon Sanctuary`}
@@ -102,7 +102,7 @@ export default function HeroSection({ hero, shortName }: HeroSectionProps) {
               </div>
 
               {/* Floating Pill Badge */}
-              <div className="absolute -top-4 -right-4 bg-[#FFFDF8] px-4 py-2.5 rounded-2xl shadow-xl border border-[#EDE7DD] flex items-center gap-2.5 animate-bounce-subtle">
+              <div className="absolute top-3 right-3 sm:-top-4 sm:-right-4 bg-[#FFFDF8] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl shadow-xl border border-[#EDE7DD] flex items-center gap-2.5 animate-bounce-subtle">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-700 animate-pulse" />
                 <div className="text-left">
                   <div className="text-[10px] uppercase tracking-wider text-[#5C5E58] font-bold">

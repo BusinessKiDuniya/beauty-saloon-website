@@ -4,16 +4,9 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Calendar,
-  ArrowRight,
-  Clock,
-  Sparkles,
-  CheckCircle2,
   ChevronRight,
   Phone,
-  HelpCircle,
-  Flower2,
-  User
+  Flower2
 } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
 import TeamCard from "@/components/TeamCard";
@@ -27,7 +20,7 @@ export default function ServiceCategoryDetailContent({
   category: ServiceCategory;
 }) {
   const { client } = useClient();
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
   const info = client?.businessInfo;
   const team = client?.team || [];
 

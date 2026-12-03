@@ -14,7 +14,7 @@ import { LuxuryMarquee, BotanicalAlchemy, DoshaWellnessQuiz } from "@/components
 export default function AboutContent() {
   const { client } = useClient();
   const info = client?.businessInfo || defaultBusinessInfo;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
   const story = client?.aboutStory;
 
   return (

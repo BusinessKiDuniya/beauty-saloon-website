@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight, Sparkles, Maximize2 } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { useClient } from "@/context/ClientContext";
 import { LookbookItem, lookbookItems as defaultLookbookItems } from "@/data/siteData";
 

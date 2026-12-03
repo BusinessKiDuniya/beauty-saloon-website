@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { Sparkles, Phone, X, MapPin } from "lucide-react";
+import { Sparkles, Phone, X } from "lucide-react";
 import { useClient } from "@/context/ClientContext";
 import { businessInfo as defaultBusinessInfo } from "@/data/siteData";
 
@@ -11,10 +10,10 @@ export default function AnnouncementBar() {
   const { client } = useClient();
   const info = client?.businessInfo || defaultBusinessInfo;
   const ann = client?.announcement || {
-    locationBadge: info.address.city + ", " + info.address.state,
-    headline: "Modern Luxury Beauty & Wellness Sanctuary",
-    promo: "Special First-Time Guest Perks",
-    phonePrompt: "Call or Text"
+    locationBadge: "DEMO • " + info.address.city,
+    headline: "Fictional Botanical Beauty & Wellness Demo",
+    promo: "Sample INR Pricing",
+    phonePrompt: "Call or WhatsApp"
   };
 
   if (!isOpen) return null;

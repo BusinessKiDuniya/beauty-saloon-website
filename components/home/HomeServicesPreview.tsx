@@ -54,7 +54,7 @@ export default function HomeServicesPreview({ categories }: HomeServicesPreviewP
               Looking for Lashes, Waxing, Makeup, or Bridal Packages?
             </div>
             <div className="text-xs text-[#5C5E58]">
-              We offer Borboleta lash extensions, full-body waxing, event makeup, and comprehensive bridal packages.
+              We offer faux mink lash extensions, gentle full-body waxing, occasion makeup, and comprehensive bridal packages.
             </div>
           </div>
           <div className="flex items-center gap-3">

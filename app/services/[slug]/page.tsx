@@ -2,10 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceCategoryDetailContent from "@/components/ServiceCategoryDetailContent";
-import {
-  serviceCategories,
-  ServiceCategory
-} from "@/data/siteData";
+import { serviceCategories } from "@/data/siteData";
 
 export const instant = false;
 
@@ -29,12 +26,7 @@ export async function generateMetadata({
 
   return {
     title: `${category.title} | Services & Treatment Menu`,
-    description: category.description,
-    openGraph: {
-      title: `${category.title} | Treatment Menu`,
-      description: category.description,
-      images: [{ url: category.heroImage }]
-    }
+    description: category.description
   };
 }
 

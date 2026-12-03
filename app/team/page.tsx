@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Calendar, ArrowRight, ShieldCheck, Phone } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import TeamCard from "@/components/TeamCard";
 import { useClient } from "@/context/ClientContext";
 import { teamMembers as defaultTeamMembers, businessInfo as defaultBusinessInfo } from "@/data/siteData";
@@ -13,7 +11,7 @@ export default function TeamPage() {
   const [filter, setFilter] = useState<string>("all");
   const { client } = useClient();
   const members = client?.team?.length ? client.team : defaultTeamMembers;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
   const info = client?.businessInfo || defaultBusinessInfo;
 
   const categories = [
@@ -91,7 +89,7 @@ export default function TeamPage() {
             Understanding Our 4-Tier Stylist Structure
           </h2>
           <p className="text-xs sm:text-sm text-[#5C5E58] leading-relaxed">
-            Our 4-level pricing structure directly reflects each stylist&apos;s years of experience, advanced Vidal Sassoon and Paul Mitchell education, performance, and booking demand as they grow. While pricing varies slightly across levels, every stylist at Prana is held to identical elevated standards of technical excellence, sanitation, and intentional guest care.
+            Our 4-level pricing structure directly reflects each stylist&apos;s years of experience, international academy education, performance, and booking demand as they grow. While pricing varies across levels, every stylist at {shortName} is held to identical elevated standards of technical excellence, hygiene, and intentional guest care.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[#EDE7DD]">
@@ -119,7 +117,7 @@ export default function TeamPage() {
             <div className="p-4 rounded-xl bg-[#F8F6F1] border border-[#EDE7DD] space-y-1">
               <div className="font-semibold text-xs text-[#2B4035]">Master Stylist (Level 4)</div>
               <p className="text-[11px] text-[#5C5E58]">
-                Salon leadership, educator-level artistry, and comprehensive Vidal Sassoon master credentials.
+                Salon leadership, educator-level artistry, and international master credentials.
               </p>
             </div>
           </div>

@@ -1,11 +1,11 @@
 /**
- * Formats a raw 10-digit phone number string into (XXX) XXX-XXXX
+ * Formats an Indian phone number string into +91 XXXXX XXXXX
  */
 export function formatPhone(phone: string): string {
   const cleaned = ("" + phone).replace(/\D/g, "");
-  const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+  const match = cleaned.match(/^(?:91)?(\d{5})(\d{5})$/);
   if (match) {
-    return `(${match[1]}) ${match[2]}-${match[3]}`;
+    return `+91 ${match[1]} ${match[2]}`;
   }
   return phone;
 }
@@ -39,12 +39,12 @@ export function cleanInstagramHandle(input: string): string {
 }
 
 /**
- * Formats a number to USD currency representation
+ * Formats a number to INR currency representation
  */
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-IN", {
     style: "currency",
-    currency: "USD",
+    currency: "INR",
     maximumFractionDigits: 0
   }).format(amount);
 }

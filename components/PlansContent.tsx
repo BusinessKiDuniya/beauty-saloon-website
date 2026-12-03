@@ -1,27 +1,17 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import {
-  Sparkles,
-  Check,
-  RefreshCw,
-  Gift,
-  HelpCircle,
-  Phone,
-  ShieldCheck,
-  ArrowRight
-} from "lucide-react";
+import { Phone } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import MembershipCard from "@/components/MembershipCard";
 import BookButton from "@/components/BookButton";
 import { useClient } from "@/context/ClientContext";
-import { pranaPlans as defaultPlans, businessInfo as defaultBusinessInfo } from "@/data/siteData";
+import { salonPlans as defaultPlans, businessInfo as defaultBusinessInfo } from "@/data/siteData";
 
 export default function PlansContent() {
   const { client } = useClient();
   const plans = client?.plans?.length ? client.plans : defaultPlans;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
   const info = client?.businessInfo || defaultBusinessInfo;
 
   const faqs = [
@@ -84,12 +74,12 @@ export default function PlansContent() {
           </div>
 
           <div className="overflow-x-auto pt-2">
-            <table className="w-full text-xs sm:text-sm text-left">
+            <table className="w-full min-w-[540px] text-xs sm:text-sm text-left">
               <thead>
                 <tr className="border-b border-[#EDE7DD] text-[#5C5E58]">
                   <th className="py-3 px-4 font-semibold">Feature / Benefit</th>
                   <th className="py-3 px-4 font-semibold text-[#2B4035]">{plans[0]?.name} ({plans[0]?.price}/mo)</th>
-                  <th className="py-3 px-4 font-semibold text-[#2B4035]">{plans[1]?.name || "VIP Plan"} ({plans[1]?.price || "$150"}/mo)</th>
+                  <th className="py-3 px-4 font-semibold text-[#2B4035]">{plans[1]?.name || "VIP Plan"} ({plans[1]?.price || "₹6,800"}/mo)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDE7DD]/60 text-[#292A27]">

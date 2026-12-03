@@ -10,7 +10,7 @@ interface SanctuaryExperienceTimelineProps {
   shortName?: string;
 }
 
-export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: SanctuaryExperienceTimelineProps) {
+export default function SanctuaryExperienceTimeline({ shortName = "Demo Salon" }: SanctuaryExperienceTimelineProps) {
   const [activeStage, setActiveStage] = useState(2); // Start on scalp wash
 
   const stages = [
@@ -19,9 +19,9 @@ export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: San
       title: "Welcoming Tea & Sensory Grounding",
       subtitle: "Arrival & Decompression",
       icon: Coffee,
-      image: "/images/welcome_tea_sanctuary.jpg",
+      image: "/images/demo-timeline-welcome.svg",
       description:
-        "Arrive to a serene, chemical-odor-free space with free storefront parking. Sip on freshly brewed organic Ayurvedic tea (customized for balance) as you shed the outside world's rush.",
+        "Arrive to a serene, chemical-odor-free space with valet and storefront parking. Sip on freshly brewed tulsi-cardamom Ayurvedic tea as you shed the outside city's rush.",
       sensoryHighlight: "Ambient gentle acoustic soundscapes, cedarwood and lavender diffuser aromas.",
       fresherTip: "Feel free to request a 'Quiet Appointment' if you prefer to read, work, or relax in peaceful silence."
     },
@@ -30,7 +30,7 @@ export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: San
       title: "In-Depth Consultation & Dosha Mapping",
       subtitle: "Active Listening First",
       icon: HeartHandshake,
-      image: "/images/hair_color_alchemy.jpg",
+      image: "/images/demo-timeline-consult.svg",
       description:
         "Before touching a single strand, your artist conducts a 1-on-1 consultation assessing your lifestyle, face shape, hair texture, or skin energy points. We align on goals and maintenance timelines with 100% transparent pricing.",
       sensoryHighlight: "Zero intimidation; respectful, collaborative conversation.",
@@ -41,7 +41,7 @@ export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: San
       title: "Acupressure Scalp Wash & Botanical Mist",
       subtitle: "Restorative Reset",
       icon: Droplets,
-      image: "/images/spa_scalp_acupressure.jpg",
+      image: "/images/demo-timeline-wash.svg",
       description:
         "Recline into our ergonomic ceramic wash lounges for a warm steam mist, therapeutic scalp acupressure massage, and deep conditioning treatment with cold-pressed botanical oils.",
       sensoryHighlight: "Tension completely dissolves from neck and temples under warm herbalized water.",
@@ -52,9 +52,9 @@ export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: San
       title: "Master Artistry & Clean Chemistry",
       subtitle: "Precision Execution",
       icon: Scissors,
-      image: "/images/master_artistry_foilayage.jpg",
+      image: "/images/demo-timeline-styling.svg",
       description:
-        "Experience Vidal Sassoon precision cutting, custom foilayage, or Dazzle Dry non-toxic manicure. Our artists formulate with L'ANZA Healing Color and Surface Pure—nourishing your hair during color application.",
+        "Experience architectural precision cutting, custom balayage, or 9-Free non-toxic manicure. Our artists formulate with ammonia-free botanical colour that nourishes hair during application.",
       sensoryHighlight: "No stinging scalp sensations, no eye irritation from toxic fumes.",
       fresherTip: "All highlighting packages include your toner and bond protector with zero checkout surprises."
     },
@@ -63,7 +63,7 @@ export default function SanctuaryExperienceTimeline({ shortName = "Prana" }: San
       title: "The Radiant Reveal & Care Prescription",
       subtitle: "Empowered Renewal",
       icon: Star,
-      image: "/images/bridal_radiance_suite.jpg",
+      image: "/images/demo-service-bridal.svg",
       description:
         "Step up to the mirror and see your vibrant, dimensional self reflected back. We provide personalized botanical home-care guidance so your salon result lasts for months.",
       sensoryHighlight: "Silky, touchable hair that reflects natural light with mirror-like shine.",

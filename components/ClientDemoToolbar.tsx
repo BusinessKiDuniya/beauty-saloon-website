@@ -1,15 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
-  Sparkles,
   Share2,
   Check,
   ChevronDown,
   Layers,
   X,
-  Code2,
-  ExternalLink
+  Code2
 } from "lucide-react";
 import { useClient } from "@/context/ClientContext";
 
@@ -17,20 +15,15 @@ export default function ClientDemoToolbar() {
   const { client, clientId, setClient, allClients, getShareUrl } = useClient();
   const [isExpanded, setIsExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
-  const [hideDemo, setHideDemo] = useState(false);
-
-  useEffect(() => {
+  const [hideDemo] = useState(() => {
     if (typeof window !== "undefined") {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get("demo") === "false") {
-        setHideDemo(true);
-      }
+      return new URLSearchParams(window.location.search).get("demo") === "false";
     }
-  }, []);
+    return false;
+  });
 
   // If user passes ?demo=false in URL, hide toolbar completely
-  if (hideDemo || isDismissed) {
+  if (hideDemo) {
     return null;
   }
 
@@ -44,24 +37,24 @@ export default function ClientDemoToolbar() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 font-sans print:hidden">
+    <div className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-50 font-sans print:hidden max-w-[calc(100vw-1.5rem)]">
       {/* Minimized Pill */}
       {!isExpanded ? (
         <button
           onClick={() => setIsExpanded(true)}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#1E2D25]/95 text-[#FFFDF8] backdrop-blur-md shadow-2xl border border-[#3D5648] hover:border-[#A8B39F] transition-all text-xs font-semibold hover:scale-105 active:scale-95 group"
+          className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-full bg-[#1E2D25]/95 text-[#FFFDF8] backdrop-blur-md shadow-2xl border border-[#3D5648] hover:border-[#A8B39F] transition-all text-[11px] sm:text-xs font-semibold hover:scale-105 active:scale-95 group cursor-pointer"
           title="Multi-Client Demo Switcher: Preview site under different client profiles"
         >
-          <div className="w-2.5 h-2.5 rounded-full bg-[#A8B39F] animate-pulse" />
-          <span className="text-[#A8B39F] text-[11px] font-normal">Client:</span>
-          <span className="font-semibold text-white group-hover:text-[#B5A18D] transition-colors">
+          <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#A8B39F] animate-pulse shrink-0" />
+          <span className="text-[#A8B39F] text-[10px] sm:text-[11px] font-normal">Demo:</span>
+          <span className="font-semibold text-white group-hover:text-[#B5A18D] transition-colors truncate max-w-[80px] sm:max-w-none">
             {client.shortName}
           </span>
-          <ChevronDown className="w-3.5 h-3.5 text-[#A8B39F] ml-0.5" />
+          <ChevronDown className="w-3.5 h-3.5 text-[#A8B39F] ml-0.5 shrink-0" />
         </button>
       ) : (
         /* Expanded Control Panel */
-        <div className="w-80 sm:w-96 bg-[#1E2D25]/98 text-[#FFFDF8] backdrop-blur-xl border border-[#3D5648] rounded-2xl shadow-2xl p-4 space-y-4 animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 bg-[#1E2D25]/98 text-[#FFFDF8] backdrop-blur-xl border border-[#3D5648] rounded-2xl shadow-2xl p-4 space-y-4 animate-in fade-in slide-in-from-bottom-3 duration-200">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#3D5648] pb-3">
             <div className="flex items-center gap-2">

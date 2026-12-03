@@ -6,7 +6,7 @@ import {
   businessInfo as defaultBusinessInfo,
   serviceCategories,
   teamMembers,
-  pranaPlans,
+  salonPlans,
   clientReviews,
   lookbookItems
 } from "@/data/siteData";
@@ -39,15 +39,15 @@ import {
 export default function HomePage() {
   const { client } = useClient();
   const info = client?.businessInfo || defaultBusinessInfo;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
 
   const hero = client?.hero || {
-    badge: "BEAUTY • WELLNESS • INTENTION",
-    titleLine1: "Beauty That",
-    titleItalic: "Feels Like You.",
-    subtitle: `Thoughtful beauty services and restorative wellness experiences, shaped around your individual needs in ${info.address.city}, ${info.address.state}.`,
-    heroImage: "/images/luxury_salon_sanctuary.jpg",
-    secondaryImage: "/images/lookbook_2.jpg",
+    badge: "DEMO SECTOR, SAMPLE CITY",
+    titleLine1: "Demo Beauty Salon,",
+    titleItalic: "Sample City.",
+    subtitle: `Sample placeholder beauty salon & spa template for modern guest care in ${info.address.city}, ${info.address.state}.`,
+    heroImage: "/images/demo-hero-salon.svg",
+    secondaryImage: "/images/demo-hero-detail.svg",
     stats: [
       { number: "95%", label: "Salon Waste Diverted" },
       { number: "100%", label: "Cruelty-Free Products" },
@@ -57,7 +57,7 @@ export default function HomePage() {
   };
 
   const categories = client?.services?.length ? client.services : serviceCategories;
-  const plans = client?.plans?.length ? client.plans : pranaPlans;
+  const plans = client?.plans?.length ? client.plans : salonPlans;
   const team = client?.team?.length ? client.team : teamMembers;
   const reviews = client?.reviews?.length ? client.reviews : clientReviews;
   const lookbooks = client?.lookbook?.length ? client.lookbook : lookbookItems;

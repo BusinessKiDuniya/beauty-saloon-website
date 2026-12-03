@@ -2,9 +2,12 @@
 
 import React, { useState } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { serviceCategories } from "@/data/siteData";
+import { useClient } from "@/context/ClientContext";
 
 export default function ContactForm() {
+  const { client } = useClient();
+  const serviceCategories = client.services;
+  const info = client.businessInfo;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -36,9 +39,9 @@ export default function ContactForm() {
         setStatus("error");
         setFeedbackMsg(json.error || "There was an error sending your message.");
       }
-    } catch (err: any) {
+    } catch {
       setStatus("error");
-      setFeedbackMsg("Network error. Please call (303) 304-8077 directly.");
+      setFeedbackMsg(`Network error. Please call ${info.displayPhone} directly.`);
     }
   };
 
@@ -72,7 +75,7 @@ export default function ContactForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Jane Doe"
+            placeholder="Guest Sample (Demo)"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -87,7 +90,7 @@ export default function ContactForm() {
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            placeholder="jane@example.com"
+            placeholder="hello@demosalon.example"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -103,7 +106,7 @@ export default function ContactForm() {
             type="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            placeholder="(303) 000-0000"
+            placeholder="8384067060"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -124,7 +127,7 @@ export default function ContactForm() {
                 {c.title}
               </option>
             ))}
-            <option value="membership">Prana Plan Membership</option>
+            <option value="membership">Salon Wellness Membership</option>
             <option value="general">General Inquiries & Consultations</option>
           </select>
         </div>

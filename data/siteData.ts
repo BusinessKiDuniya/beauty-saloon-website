@@ -31,44 +31,44 @@ export interface BusinessInfo {
 }
 
 export const businessInfo: BusinessInfo = {
-  name: "Prana Beauty & Wellness Salon",
-  tagline: "Modern Organic Luxury • Beauty With Intention",
-  phone: "3033048077",
-  displayPhone: "(303) 304-8077",
-  email: "pranabeautyandwellness@gmail.com",
+  name: "Demo Beauty Salon & Spa",
+  tagline: "Sample Placeholder Salon • Beauty & Wellness",
+  phone: "+918384067060",
+  displayPhone: "8384067060",
+  email: "hello@demosalon.example",
   address: {
-    street: "7475 E Arapahoe Rd.",
-    suite: "Ste #2",
-    city: "Centennial",
-    state: "CO",
-    zip: "80112",
-    full: "7475 E Arapahoe Rd. Ste #2, Centennial, CO 80112"
+    street: "100 Demo Street, Sample Area",
+    suite: "Suite 101",
+    city: "Sample City",
+    state: "Demo State",
+    zip: "000001",
+    full: "100 Demo Street, Sample Area, Suite 101, Sample City, Demo State — 000001"
   },
   bookingUrl: "#",
   isBookingDisabled: true,
   hours: [
-    { day: "Sunday", hours: "9:00 AM – 6:00 PM", isOpen: true },
-    { day: "Monday", hours: "9:00 AM – 8:00 PM", isOpen: true },
+    { day: "Sunday", hours: "9:00 AM – 9:00 PM", isOpen: true },
+    { day: "Monday", hours: "9:00 AM – 9:00 PM", isOpen: true },
     { day: "Tuesday", hours: "Closed", isOpen: false },
-    { day: "Wednesday", hours: "10:00 AM – 8:00 PM", isOpen: true },
-    { day: "Thursday", hours: "9:00 AM – 8:00 PM", isOpen: true },
-    { day: "Friday", hours: "9:00 AM – 8:00 PM", isOpen: true },
-    { day: "Saturday", hours: "9:00 AM – 6:00 PM", isOpen: true },
+    { day: "Wednesday", hours: "9:00 AM – 9:00 PM", isOpen: true },
+    { day: "Thursday", hours: "9:00 AM – 9:00 PM", isOpen: true },
+    { day: "Friday", hours: "9:00 AM – 9:00 PM", isOpen: true },
+    { day: "Saturday", hours: "9:00 AM – 9:00 PM", isOpen: true }
   ],
   socials: {
-    instagram: "https://www.instagram.com/pranabeautyandwellnessalon?igsh=MTc1ZjI3dTNycjNndg==",
-    facebook: "https://www.facebook.com/Prana-Beauty-and-Wellness-Salon-105664497696648/",
-    youtube: "https://www.youtube.com/channel/UCbIVDd7Q1A-wbb28UX1fHMA",
-    tiktok: "https://www.tiktok.com/@hairbyjessica_co"
+    instagram: "https://instagram.com",
+    facebook: "https://facebook.com",
+    youtube: "https://youtube.com"
   },
   sustainability: {
-    partner: "Green Circle Salons Certified",
-    description: "We are proud to repurpose up to 95% of our salon waste through Green Circle Salons, supporting environmental renewal with every service.",
+    partner: "Sample Eco-Salon Collective",
+    description:
+      "Placeholder sustainability commitment: sorting, composting, and repurposing up to 95% of salon waste through certified recycling partners.",
     initiatives: [
-      "Hair clippings repurposed to clean up ocean and environmental oil spills",
-      "Foils, color tubes, and salon metals recycled and diverted from landfills",
-      "Excess color, lightener, and chemicals neutralized and safely recycled",
-      "Clean product lines with low carbon footprints: Surface Pure Color, Davines, and L'ANZA"
+      "Hair clippings composted into nutrient-rich organic soil enrichment",
+      "Foils, colour tubes, and salon glass segregated and diverted from landfills",
+      "Excess colour and rinse water filtered with low-impact botanical chemistry",
+      "Clean, cruelty-free botanical product lines and non-toxic nail care"
     ]
   }
 };
@@ -104,163 +104,174 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "hair",
     slug: "hair",
-    title: "Hair Services & Healing Color",
-    subtitle: "Custom Blonding, Balayage, Precision Cuts & Plant-Based Color",
-    description: "At Prana, beautiful hair starts with healthy hair. We use L'ANZA Healing Color and Surface Pure Color botanical formulations for vibrant, luminous, long-lasting results with minimal chemical impact.",
-    philosophy: "We offer a four-tier stylist pricing system that reflects each stylist's experience, advanced Vidal Sassoon and Paul Mitchell training, performance, and booking demand. Every stylist is held to our elevated standards of intentional, health-first care.",
-    heroImage: "/images/hair_color_alchemy.jpg",
+    title: "Hair Services & Healing Colour",
+    subtitle: "Custom Blonding, Balayage, Precision Cuts & Plant-Based Colour",
+    description:
+      "At Demo Salon, luminous hair begins with scalp and strand health. We formulate with ammonia-free botanical pigments and bond-building elixirs for rich, long-lasting dimension tailored to diverse hair textures.",
+    philosophy:
+      "We offer a transparent four-tier stylist pricing structure reflecting each artist's years of experience, academy training, and booking demand. Every stylist upholds identical standards of intentional, health-first care.",
+    heroImage: "/images/demo-service-hair.svg",
     featuredBadge: "Signature Category",
-    productsUsed: ["L'ANZA Healing Color", "Surface Pure Color (10% donated to World Vision)", "Pravana Vivids", "Davines Haircare", "Loma Organic"],
+    productsUsed: [
+      "Botanical Colour Systems",
+      "Ammonia-Free Healing Gloss",
+      "Bhringraj & Amla Scalp Elixirs",
+      "Plant-Derived Bond Builders",
+      "Sulfate-Free Haircare"
+    ],
     serviceGroups: [
       {
-        name: "Hair Color & Blonding",
-        description: "All highlights include toner, bond protector, and deep conditioning treatment. Prices reflect our 4-level stylist structure (Level 1 | Level 2 | Level 3 | Master Level 4).",
+        name: "Hair Colour & Dimensional Blonding",
+        description:
+          "All highlighting services include gloss toner, bond protector, and deep conditioning masque. Prices reflect our 4-level stylist structure (Level 1 | Level 2 | Level 3 | Master Level 4).",
         items: [
           {
-            name: "Color Touch Up",
-            price: "$95+",
-            levels: "$95 | $100 | $105 | $110",
+            name: "Root Colour Touch Up",
+            price: "₹3,500+",
+            levels: "₹3,500 | ₹3,900 | ₹4,300 | ₹4,800",
             duration: "90 min",
-            description: "Root maintenance and color refresh using healing botanical color."
+            description: "Seamless root maintenance and grey coverage using gentle botanical pigments."
           },
           {
-            name: "Color All Over",
-            price: "$135+",
-            levels: "$135 | $145 | $155 | $165",
+            name: "Global Colour All Over",
+            price: "₹5,200+",
+            levels: "₹5,200 | ₹5,800 | ₹6,400 | ₹7,000",
             duration: "105 min",
-            description: "Full head rich color from roots to ends with luminous shine."
+            description: "Rich, luminous global colour from roots to ends with mirror-like botanical shine."
           },
           {
-            name: "Glaze / Toner",
-            price: "$60",
+            name: "Gloss / Toning Ritual",
+            price: "₹2,200",
             duration: "45 min",
-            description: "Refreshes tone, cancels brassiness, and seals the hair cuticle with glossy shine."
+            description: "Refreshes brassy tones, boosts warmth or coolness, and seals the hair cuticle."
           },
           {
-            name: "Full Balayage / Highlight",
-            price: "$260+",
-            levels: "$260 | $285 | $310 | $330",
+            name: "Full Balayage / Dimensional Highlight",
+            price: "₹9,500+",
+            levels: "₹9,500 | ₹10,500 | ₹11,500 | ₹12,500",
             duration: "180 min",
-            description: "Comprehensive dimensional blonding tailored to your face shape and personal growth pattern. Includes toner, bond protector, and deep treatment."
+            description:
+              "Hand-painted dimensional caramel, mocha, or sun-lit blonde tailored to your complexion and natural growth pattern. Includes toner, bond protector, and deep masque."
           },
           {
             name: "Partial Balayage / Highlight",
-            price: "$220+",
-            levels: "$220 | $240 | $260 | $280",
+            price: "₹7,500+",
+            levels: "₹7,500 | ₹8,200 | ₹9,000 | ₹9,800",
             duration: "135 min",
-            description: "Crown and framing dimensional placement for lived-in natural lightness."
+            description: "Crown and face-framing lightness for effortless, low-maintenance dimension."
           },
           {
             name: "T-Section Highlight",
-            price: "$200+",
-            levels: "$200 | $210 | $220 | $230",
+            price: "₹6,000+",
+            levels: "₹6,000 | ₹6,500 | ₹7,000 | ₹7,500",
             duration: "105 min",
-            description: "Targeted parting and hairline highlighting for effortless maintenance between full appointments."
+            description: "Targeted parting and hairline brightening between full balayage visits."
           },
           {
             name: "Face Frame Highlight",
-            price: "$180+",
-            levels: "$180 | $190 | $200 | $210",
+            price: "₹4,800+",
+            levels: "₹4,800 | ₹5,200 | ₹5,600 | ₹6,000",
             duration: "90 min",
-            description: "Bright 'money piece' and delicate brightening around the facial contours."
+            description: "Delicate ribbons around the facial contours for an instant luminous lift."
           },
           {
             name: "Lightener Retouch (< 1 inch)",
-            price: "$190+",
-            levels: "$190 | $200 | $210 | $220",
+            price: "₹5,800+",
+            levels: "₹5,800 | ₹6,200 | ₹6,600 | ₹7,000",
             duration: "120 min",
-            description: "On-scalp bleach retouch under 1 inch of regrowth, with toner and conditioning treatment included."
+            description: "Controlled regrowth lift with bond protection, gloss toner, and scalp care."
           },
           {
             name: "Add-On Haircut with Highlight",
-            price: "$35+",
-            levels: "$35 | $40 | $45 | $50",
+            price: "₹1,200+",
+            levels: "₹1,200 | ₹1,400 | ₹1,600 | ₹1,800",
             duration: "30 min",
-            description: "Discounted precision cut combined seamlessly with any blonding service."
+            description: "Precision cut combined seamlessly with any balayage or highlight service."
           },
           {
-            name: "Add-On Root / Gray Coverage with Highlight",
-            price: "$65+",
-            levels: "$65 | $70 | $75 | $80",
+            name: "Add-On Root / Grey Coverage with Highlight",
+            price: "₹2,400+",
+            levels: "₹2,400 | ₹2,600 | ₹2,800 | ₹3,000",
             duration: "30 min",
-            description: "Seamless gray coverage applied concurrently with dimensional highlights."
+            description: "Blends stubborn greys concurrently with dimensional foilayage."
           },
           {
-            name: "Corrective Color",
-            price: "$80 / hr",
+            name: "Corrective Colour",
+            price: "₹3,200 / hr",
             duration: "Consultation required",
-            description: "Specialized color correction requiring prior consultation and customized formulation plan."
+            description: "Bespoke multi-step colour correction requiring a prior strand test and plan."
           }
         ]
       },
       {
         name: "Precision Haircuts",
-        description: "Each haircut includes a thorough consultation, organic wash, scalp massage, and tailored blowout.",
+        description: "Each haircut includes consultation, organic scalp wash, acupressure massage, and signature blowout.",
         items: [
           {
             name: "Women's / Customized Haircut",
-            price: "$80+",
-            levels: "$80 | $85 | $90 | $95",
+            price: "₹1,800+",
+            levels: "₹1,800 | ₹2,100 | ₹2,400 | ₹2,800",
             duration: "60 min",
-            description: "Precision haircut tailored to natural texture, lifestyle, and facial structure."
+            description: "Architectural cut tailored to natural density, wave pattern, and lifestyle."
           },
           {
-            name: "Clipper Haircut",
-            price: "$50+",
-            levels: "$50 | $55 | $60 | $65",
+            name: "Clipper & Scissor Haircut",
+            price: "₹1,100+",
+            levels: "₹1,100 | ₹1,300 | ₹1,500 | ₹1,700",
             duration: "45 min",
-            description: "Clean tapered or faded clipper cut with scissor detailing."
+            description: "Clean tapered or faded cut with crisp scissor detailing and scalp rinse."
           },
           {
             name: "Kid's Haircut (Under 8)",
-            price: "$40+",
-            levels: "$40 | $45 | $50 | $55",
+            price: "₹850+",
+            levels: "₹850 | ₹950 | ₹1,050 | ₹1,200",
             duration: "30 min",
-            description: "Gentle, patient haircut for young ones. Optional shampoo blowdry (+$15) or fade (+$10)."
+            description: "Gentle, patient haircut for little ones. Optional blowdry (+₹450) or fade (+₹300)."
           }
         ]
       },
       {
         name: "Styling, Keratin & Restorative Treatments",
-        description: "Transformative treatments that nourish, strengthen, and smooth.",
+        description: "Frizz-taming and moisture-restoring rituals built for humid and seasonal climates.",
         items: [
           {
-            name: "Shampoo & Signature Blowdry",
-            price: "$50+",
-            levels: "$50 | $55 | $60 | $65",
+            name: "Shampoo & Signature Blowout",
+            price: "₹1,200+",
+            levels: "₹1,200 | ₹1,400 | ₹1,600 | ₹1,800",
             duration: "45 min",
-            description: "Relaxing wash with organic products followed by a bouncy, polished blowout."
+            description: "Botanical wash and scalp massage followed by a bouncy, polished blowdry."
           },
           {
-            name: "GK Keratin Smoothing Treatment (Formaldehyde-Free)",
-            price: "$275+",
-            levels: "$275 | $300 | $325 | $350",
+            name: "Botanical Keratin Smoothing (Formaldehyde-Free)",
+            price: "₹9,500+",
+            levels: "₹9,500 | ₹10,500 | ₹11,500 | ₹12,500",
             duration: "150 min",
-            description: "Clean, formaldehyde-free keratin smoothing to eliminate frizz, seal the cuticle, and restore manageable silkiness for up to 5 months."
+            description:
+              "Fume-free smoothing ritual that tames frizz, seals the cuticle, and keeps hair sleek through humid seasons for up to 5 months."
           },
           {
-            name: "Deep Conditioning Treatment",
-            price: "$30",
+            name: "Ayurvedic Deep Conditioning Masque",
+            price: "₹1,500",
             duration: "20 min",
-            description: "Intensive moisture bath for dry, damaged, or chemically processed strands."
+            description: "Warm bhringraj, hibiscus, and argan moisture bath for dry or colour-treated strands."
           },
           {
             name: "Bond Protector Add-On",
-            price: "$30",
+            price: "₹1,500",
             duration: "15 min",
-            description: "Strengthens and preserves internal hair bonds during lifting."
+            description: "Reinforces internal disulphide hair bonds during lifting or glossing."
           },
           {
-            name: "Curl or Flat Iron Finish",
-            price: "$35",
+            name: "Soft Waves or Glass Finish Styling",
+            price: "₹1,200",
             duration: "30 min",
-            description: "Hot tool beach waves, vintage curls, or sleek glass finish."
+            description: "Hot-tool waves, festive curls, or sleek glass-hair finish."
           },
           {
-            name: "Babe Hair Extensions",
+            name: "Ethically Sourced Hair Extensions",
             price: "Custom",
             duration: "Free Consult",
-            description: "Sew-ins, tape-ins, keratin fusion, clip-ins, and halo extensions. Consultation required."
+            description: "Seamless tape-ins, micro-links, and custom halo extensions. Consultation required."
           }
         ]
       }
@@ -268,143 +279,173 @@ export const serviceCategories: ServiceCategory[] = [
     faqs: [
       {
         question: "How does your 4-tier stylist pricing work?",
-        answer: "Our 4-tier pricing (Level 1, Level 2, Level 3, Master Stylist Level 4) reflects each professional's years of experience, specialized training (such as Vidal Sassoon master classes), and booking demand. All Prana stylists participate in continuous advanced education and uphold identical standards of service quality."
+        answer:
+          "Our 4-tier pricing (Level 1, Level 2, Level 3, Master Stylist Level 4) reflects each artist's years of experience, specialized training, and guest demand. Every Demo Salon stylist completes continuous education and upholds identical standards of care."
       },
       {
-        question: "What makes your hair color eco-friendly?",
-        answer: "We formulate with L'ANZA Healing Color and Surface Pure Color (plant-based and botanical). We are certified by Green Circle Salons, meaning 100% of our excess color, foils, tubes, and even hair clippings are collected and repurposed rather than poured into waterways or dumped into landfills."
+        question: "What makes your hair colour botanical and gentle?",
+        answer:
+          "We formulate with ammonia-free colour systems enriched with plant lipids and amino acids. Zero-waste sorting ensures excess colour tubes and foils are responsibly recycled."
       },
       {
-        question: "Do highlights include toner and conditioning?",
-        answer: "Yes! Unlike many salons that charge separately for each add-on, all Prana highlighting services automatically include toner, bond protector, and a deep conditioning treatment for optimal hair health."
+        question: "Do balayage and highlight packages include toner and conditioning?",
+        answer:
+          "Yes! Unlike salons that add surprise charges at billing, all Demo Salon highlighting and balayage appointments include gloss toner, bond protector, and a restorative masque."
       }
     ]
   },
   {
     id: "skincare",
     slug: "skincare",
-    title: "Holistic & Ayurvedic Skincare",
-    subtitle: "Dosha-Personalized Facials, Marma Therapy & Botanical Healing",
-    description: "Skin care deeply rooted in Ayurvedic wisdom and holistic science. We formulate exclusively with Sundari organic botanicals and herbs, crafting calm, restorative treatments that heal from within without abrasive stripping.",
-    philosophy: "Rather than aggressive peels that leave skin sensitized and vulnerable, our philosophy focuses on calming, nourishing, and strengthening the moisture barrier. Every facial begins with a personal Dosha evaluation (Vata, Pitta, Kapha) and integrates Marma point acupressure for natural radiance.",
-    heroImage: "/images/service_skincare.jpg",
-    featuredBadge: "Ayurvedic Ritual",
-    productsUsed: ["Sundari Ayurvedic Skincare", "Banyan Botanicals Organic Oils", "Kansa Wand Ayurvedic Bronze Metals", "Gotu Kola & Organic Neem"],
+    title: "Holistic & Botanical Skincare",
+    subtitle: "Dosha-Personalised Facials, Marma Therapy & Kansa Wand Rituals",
+    description:
+      "Skincare rooted in restorative botanical science and clean actives. We craft calm, barrier-repairing treatments using Gotu Kola, Sandalwood, Saffron, and organic Neem without harsh chemical stripping.",
+    philosophy:
+      "Rather than aggressive peels that sensitize skin, our facials calm, brighten, and fortify the moisture barrier. Every session begins with a personalised skin evaluation and integrates bronze Kansa wand lymphatic drainage.",
+    heroImage: "/images/demo-service-skincare.svg",
+    featuredBadge: "Botanical Ritual",
+    productsUsed: [
+      "Kumkumadi & Saffron Elixirs",
+      "Cold-Pressed Neem & Vetiver",
+      "Sacred Bronze Kansa Wands",
+      "Gotu Kola & Sandalwood Packs"
+    ],
     serviceGroups: [
       {
-        name: "Ayurvedic Facial Therapies",
-        description: "Choose your ideal duration. Each treatment is tailored to your unique skin constitution.",
+        name: "Botanical Facial Therapies",
+        description: "Choose your ideal duration. Every treatment is customised to your skin constitution.",
         items: [
           {
             name: "Age Defying Firming Facial",
-            price: "$70 – $180",
+            price: "₹2,800 – ₹6,200",
             duration: "30 / 50 / 80 min",
-            levels: "30 min: $70 | 50 min: $135 | 80 min: $180",
-            description: "Reclaim skin vitality with regenerative Gotu Kola. Instantly firms, exfoliates, and improves tone and texture with focused Marma massage therapies and a potent skin-tightening botanical mask."
+            levels: "30 min: ₹2,800 | 50 min: ₹4,500 | 80 min: ₹6,200",
+            description:
+              "Reclaim skin elasticity with Gotu Kola and ashwagandha. Firms contours and smooths texture with focused acupressure and a restorative herbal masque."
           },
           {
-            name: "Brightening Glow Facial",
-            price: "$65 – $175",
+            name: "Kumkumadi Brightening Glow Facial",
+            price: "₹2,500 – ₹5,800",
             duration: "30 / 50 / 80 min",
-            levels: "30 min: $65 | 50 min: $125 | 80 min: $175",
-            description: "A luminous multi-faceted treatment that hydrates and restores clarity. Fades dark spots using illuminating botanicals and traditional bronze Kansa wand massage to stimulate lymphatic drainage."
+            levels: "30 min: ₹2,500 | 50 min: ₹4,200 | 80 min: ₹5,800",
+            description:
+              "Deeply hydrates and restores luminous clarity using saffron-infused Kumkumadi botanicals and traditional bronze Kansa wand massage for natural lymphatic lift."
           },
           {
-            name: "Intensive Healing Facial",
-            price: "$65 – $175",
+            name: "Intensive Healing Neem Facial",
+            price: "₹2,500 – ₹5,800",
             duration: "30 / 50 / 80 min",
-            levels: "30 min: $65 | 50 min: $125 | 80 min: $175",
-            description: "Purify delicate, stressed skin with organic Neem—India's sacred 'pharmacy tree.' Soothes inflammation, calms sensitivity, and restores the natural lipid barrier."
+            levels: "30 min: ₹2,500 | 50 min: ₹4,200 | 80 min: ₹5,800",
+            description:
+              "Purify stressed or blemish-prone skin with organic Neem, tulsi, and cooling cucumber hydrosol to calm inflammation and restore balance."
           }
         ]
       }
     ],
     faqs: [
       {
-        question: "Can I receive a facial right before a big event?",
-        answer: "Yes! Because our Ayurvedic treatments emphasize nourishing botanicals, lymphatic drainage, and barrier repair rather than aggressive chemical burning, you will experience radiant, glowing skin with zero downtime or redness."
+        question: "Can I book a facial right before a special occasion?",
+        answer:
+          "Yes! Because our botanical rituals prioritise barrier nourishment and lymphatic drainage instead of harsh acid stripping, you leave with an immediate glow and zero redness."
       },
       {
-        question: "What is an Ayurvedic Dosha quiz?",
-        answer: "Before your facial begins, we identify whether your constitution is currently exhibiting Vata (dry/cooling), Pitta (sensitive/inflammatory), or Kapha (congested/oil-prone) tendencies. We customize all serums, herbal masques, and massage oils to bring your unique constitution into perfect balance."
+        question: "What is a Dosha skin analysis?",
+        answer:
+          "Before your facial, we assess whether your skin shows dry/dehydrated, sensitive/warm, or oil-prone traits so we can blend custom oils, masques, and massage pressures."
       }
     ]
   },
   {
     id: "massage",
     slug: "massage",
-    title: "Therapeutic & Ayurvedic Massage",
-    subtitle: "Custom Herbal Oils, Marma Energy Therapy & Prenatal Care",
-    description: "Inspired by ancient Ayurvedic principles that view body, mind, and spirit as interconnected. Each massage is customized with warm botanical herbal oils that penetrate the skin to soothe nervous system strain, release deep fascial tension, and restore vitality.",
-    philosophy: "Led by Licensed Massage Therapists and trained doulas, our treatments combine intuitive touch, intentional pacing, and healing modalities like cupping, hot stones, and Mahanarayan herbal oils.",
-    heroImage: "/images/massage_ayurvedic_spa.jpg",
+    title: "Therapeutic & Spa Massage",
+    subtitle: "Warm Herbal Oils, Relaxation, Deep Tissue & Prenatal Care",
+    description:
+      "Rooted in restorative wellness traditions that honour body, mind, and breath as one. Each massage uses slow-infused warm herbal oils to calm nervous system fatigue, release deep muscular knots, and restore vitality.",
+    philosophy:
+      "Delivered by certified spa bodywork specialists and trained maternal care therapists, our sessions blend rhythmic strokes, warm basalt stones, and botanical oils.",
+    heroImage: "/images/demo-service-massage.svg",
     featuredBadge: "Restorative Bodywork",
-    productsUsed: ["Banyan Botanicals Herbal Oils", "Mahanarayan Joint & Muscle Oil", "Organic Essential Aromatherapy", "Natural Basalt Warm Stones"],
+    productsUsed: [
+      "Herbal Joint & Muscle Oil",
+      "Botanical Sesame Decoctions",
+      "Organic Vetiver & Jasmine Aromatherapy",
+      "Natural Basalt Warm Stones"
+    ],
     serviceGroups: [
       {
         name: "Signature Massage Rituals",
-        description: "Tailored pressures and directional strokes aligned with your physical tension and elemental constitution.",
+        description: "Tailored pressures and directional strokes aligned with your comfort and tension areas.",
         items: [
           {
-            name: "Signature Ayurveda Massage",
-            price: "$150",
+            name: "Signature Abhyanga Spa Massage",
+            price: "₹4,800",
             duration: "75 min",
-            description: "Personalized to balance your unique Dosha (Vata, Pitta, or Kapha). Includes consultation, directional Marma strokes, warm hand-selected herbal oils, and customizable enhancements (dry brushing, scrubs, cupping, or hot stones)."
+            description:
+              "Customised to restore balance with warm herbal oils, rhythmic acupressure strokes, and your choice of dry brushing, scrub, or hot stones."
           },
           {
             name: "Swedish Relaxation Massage",
-            price: "$110 – $160",
+            price: "₹3,500 – ₹5,000",
             duration: "60 / 90 min",
-            levels: "60 min: $110 | 90 min: $160",
-            description: "Classic full-body relaxation using long, flowing strokes and gentle pressure to calm the central nervous system, boost circulation, and relieve everyday stress."
+            levels: "60 min: ₹3,500 | 90 min: ₹5,000",
+            description:
+              "Full-body gentle relaxation using long flowing strokes to soothe everyday work fatigue and improve circulation."
           },
           {
             name: "Therapeutic Deep Tissue",
-            price: "$125 – $175",
+            price: "₹4,000 – ₹5,600",
             duration: "60 / 90 min",
-            levels: "60 min: $125 | 90 min: $175",
-            description: "Focused results targeting chronic tension, postural strain, and trigger points in deeper muscle and fascial layers. Mindful, restorative pacing without unnecessary trauma."
+            levels: "60 min: ₹4,000 | 90 min: ₹5,600",
+            description:
+              "Targeted release for chronic neck, back, and shoulder stiffness caused by long commute and desk hours."
           },
           {
             name: "Prenatal Nurturing Massage",
-            price: "$115",
+            price: "₹3,800",
             duration: "50 min",
-            description: "Specialized nurturing massage for expectant mothers, performed by a licensed therapist who is also a certified doula. Supported pillow positioning eases lumbar strain, hip tension, and fluid retention safely through all trimesters."
+            description:
+              "Gentle, bolster-supported massage for expectant mothers performed by a certified maternal care specialist to ease lower-back pressure and swelling."
           },
           {
-            name: "Herbal Foot Bath & Reflexology",
-            price: "$65",
+            name: "Foot Bath & Bronze Bowl Reflexology",
+            price: "₹1,800",
             duration: "30 min",
-            description: "Warm botanical herbal soak infused with detoxifying minerals followed by targeted Marma point reflexology to stimulate whole-body harmony."
+            description:
+              "Warm herbal mineral soak followed by bronze bowl foot massage and reflexology."
           },
           {
-            name: "Tension Relief (Neck, Back & Shoulders)",
-            price: "$65",
+            name: "Head, Neck & Shoulder Relief",
+            price: "₹1,800",
             duration: "30 min",
-            description: "Rapid relief for desk strain, computer tension, and upper-back tightness."
+            description:
+              "Traditional warm-oil scalp massage paired with upper-back and neck tension release."
           }
         ]
       },
       {
         name: "Holistic Enhancements",
-        description: "Enrich any massage session with targeted therapeutic upgrades ($25 each).",
+        description: "Enrich any massage session with targeted therapeutic upgrades (₹850 each).",
         items: [
-          { name: "Warm Basalt Hot Stones", price: "$25", description: "Melts deep muscle knots with soothing thermal energy." },
-          { name: "Mahanarayan Herbal Oil", price: "$25", description: "Classical Ayurvedic blend of 29 herbs for joints and sore muscles." },
-          { name: "Myofascial Cupping", price: "$25", description: "Decompresses tight fascia and enhances localized blood circulation." },
-          { name: "Herbal Healing Salve", price: "$25", description: "Infused with arnica and soothing organic botanicals." },
-          { name: "Exfoliating Sugar Scrub", price: "$25", description: "Smooths skin on back or feet with nourishing raw sugar and oils." }
+          { name: "Warm Basalt Hot Stones", price: "₹850", description: "Melts deep muscle knots with soothing thermal warmth." },
+          { name: "Herbal Infusion Oil", price: "₹850", description: "Botanical blend of warming herbs for sore joints and muscles." },
+          { name: "Myofascial Cupping", price: "₹850", description: "Decompresses tight fascia and stimulates local circulation." },
+          { name: "Herbal Healing Poultice", price: "₹850", description: "Steamed cotton bundles filled with turmeric, camphor, and warming herbs." },
+          { name: "Exfoliating Sandalwood Sugar Scrub", price: "₹850", description: "Polishes back or feet with raw cane sugar and botanical oils." }
         ]
       }
     ],
     faqs: [
       {
-        question: "Is prenatal massage safe during my first or third trimester?",
-        answer: "Yes. Our prenatal massage is administered by a licensed therapist who is also a certified doula. We utilize supportive side-lying bolster arrangements and gentle, safe pressure tailored specifically for the comfort of both mother and child."
+        question: "Is prenatal massage safe across trimesters?",
+        answer:
+          "Yes. After the first trimester, our certified maternal care therapist uses supportive side-lying cushions and gentle, safe techniques tailored for both mother and baby."
       },
       {
-        question: "What is Mahanarayan oil?",
-        answer: "Mahanarayan is a revered Ayurvedic formulation composed of sesame oil infused with dozens of organic herbs (including ashwagandha, bala, and ginger). It deeply nourishes muscles, lubricates joints, and grounds restless energy."
+        question: "What oils are used during spa bodywork?",
+        answer:
+          "We use slow-infused sesame, ashwagandha, ginger, and vetiver botanical oils warmed to body temperature to nourish joints and calm tension."
       }
     ]
   },
@@ -412,122 +453,140 @@ export const serviceCategories: ServiceCategory[] = [
     id: "nails",
     slug: "nails",
     title: "Clean & High-Performance Nails",
-    subtitle: "Dazzle Dry, HEMA-Free Gel, Gel-X & Russian Cuticle Care",
-    description: "A completely clean, fume-free nail lounge. We proudly omit acrylic and dip powders to protect client respiratory health and preserve the natural nail matrix, utilizing innovative non-toxic systems that dry in 5 minutes and wear up to 3 weeks.",
-    philosophy: "We pair clean chemistry—Dazzle Dry (9-Free) and Sundara (21-Free, HEMA-Free)—with precision European/Russian cuticle care, Gel-X extensions, and intricate custom hand-painted nail artistry.",
-    heroImage: "/images/clean_dazzle_manicure.jpg",
+    subtitle: "9-Free Quick-Dry Polish, HEMA-Free Gel, Gel-X & Russian Cuticle Care",
+    description:
+      "A completely fume-free nail studio. We omit harsh monomer acrylics and dip powders to protect nail plate health and indoor air quality, using quick-dry 9-Free lacquers and 21-Free HEMA-free gels.",
+    philosophy:
+      "We pair non-toxic chemistry with meticulous Russian dry cuticle detailing, soft Gel-X extensions, and custom hand-painted nail artistry.",
+    heroImage: "/images/demo-service-nails.svg",
     featuredBadge: "Clean Beauty Lounge",
-    productsUsed: ["Dazzle Dry 9-Free Quick-Dry Polish (Dries in 5 min)", "Sundara 21-Free & HEMA-Free Gel", "Apres Gel-X Full Tips", "Organic Paraffin & Botanical Oils"],
+    productsUsed: [
+      "9-Free Quick-Dry Botanical Polish (Dries in 5 min)",
+      "21-Free & HEMA-Free Clean Gel",
+      "Soft Gel-X Full Coverage Tips",
+      "Organic Cuticle & Paraffin Oils"
+    ],
     serviceGroups: [
       {
         name: "Manicures & Extensions",
-        description: "All manicures include shaping, detailed cuticle care, hydrating massage, and non-toxic finish.",
+        description: "All manicures include shaping, gentle cuticle care, hand massage, and non-toxic finish.",
         items: [
-          { name: "Manicure with Polish (Dazzle Dry)", price: "$45", duration: "45 min", description: "Dries 100% hard in 5 minutes with no UV light and lasts up to 2-3 weeks chip-free." },
-          { name: "Manicure with Gel (Sundara 21-Free)", price: "$60", duration: "60 min", description: "Clean HEMA-free gel cured under LED for high gloss and zero damage." },
-          { name: "Natural Manicure (No Polish)", price: "$40", duration: "40 min", description: "Precision shaping, gentle cuticle detail, buffing, and cuticle nourishment." },
-          { name: "Full Gel-X Set Extensions", price: "$90", duration: "90 min", description: "Soft gel tip extensions that cover the full nail without harsh chemical odors or filing damage." },
-          { name: "Hard Gel Tips Russian Manicure", price: "$110", duration: "105 min", description: "High-precision E-file Russian dry cuticle care paired with hard gel tip sculpting." },
-          { name: "Hard Gel Fill / Overlay Russian Manicure", price: "$95", duration: "90 min", description: "Maintenance fill and reinforcement for long-lasting natural nail strength." },
-          { name: "Child Manicure (Under 10)", price: "$25", duration: "30 min", description: "Gentle nail file and kid-safe Dazzle Dry non-toxic polish." }
+          { name: "Manicure with 9-Free Quick-Dry Polish", price: "₹1,400", duration: "45 min", description: "Dries rock-hard in 5 minutes without UV light and wears chip-free up to 2–3 weeks." },
+          { name: "Manicure with HEMA-Free Gel", price: "₹2,000", duration: "60 min", description: "Clean 21-Free gel cured under low-heat LED for mirror shine and zero plate damage." },
+          { name: "Natural Nail Care Manicure (No Polish)", price: "₹1,100", duration: "40 min", description: "Precision shaping, cuticle detail, high-shine buffing, and botanical oil finish." },
+          { name: "Full Gel-X Soft Extensions", price: "₹3,200", duration: "90 min", description: "Lightweight soak-off soft gel extensions with zero harsh chemical fumes." },
+          { name: "Hard Gel Tips Russian Manicure", price: "₹3,800", duration: "105 min", description: "Precision Russian dry cuticle care paired with structured hard-gel sculpting." },
+          { name: "Hard Gel Overlay / Fill", price: "₹3,000", duration: "90 min", description: "Maintenance fill and builder reinforcement for natural nail strength." },
+          { name: "Junior Manicure (Under 10)", price: "₹750", duration: "30 min", description: "Gentle shaping and kid-safe non-toxic polish." }
         ]
       },
       {
         name: "Pedicures & Spa Rituals",
-        description: "Sanitary, pipeless pedicure basins with relaxing foot soaks and massage.",
+        description: "Hygienic, pipeless pedicure bowls with botanical foot soaks and therapeutic massage.",
         items: [
-          { name: "Pedicure with Dazzle Dry Polish", price: "$55", duration: "50 min", description: "Foot soak, organic scrub, callus softening, massage, and 5-minute quick-dry polish." },
-          { name: "Pedicure with Gel", price: "$70", duration: "60 min", description: "Long-lasting gel finish ready to slide into boots or shoes immediately." },
-          { name: "Natural Pedicure (No Polish)", price: "$45", duration: "45 min", description: "Thorough grooming, exfoliation, hydration, and high-shine natural buff." },
-          { name: "Ayurvedic Spa Pedicure Upgrade", price: "+$25", duration: "+20 min", description: "Extended massage, organic scrub, warm paraffin wrap, and Dosha herbal oil (Vata vanilla calming, Pitta peppermint cooling, or Kapha bergamot fresh)." },
-          { name: "Russian Cuticle Care Upgrade", price: "+$15", duration: "+15 min", description: "Flawless E-file cuticle detailing for immaculate borders." },
-          { name: "Organic Warm Paraffin Upgrade", price: "+$15", duration: "+15 min", description: "Intense therapeutic warmth for cracked heels and dry cuticles." }
+          { name: "Pedicure with Quick-Dry Polish", price: "₹1,800", duration: "50 min", description: "Herbal foot soak, scrub, heel smoothing, massage, and 5-minute quick-dry polish." },
+          { name: "Pedicure with Clean Gel", price: "₹2,400", duration: "60 min", description: "Long-lasting, smudge-proof gel finish ready for open sandals immediately." },
+          { name: "Natural Pedicure (No Polish)", price: "₹1,400", duration: "45 min", description: "Thorough grooming, exfoliation, foot massage, and natural buff." },
+          { name: "Botanical Spa Pedicure Upgrade", price: "+₹900", duration: "+20 min", description: "Extended foot massage, scrub, warm paraffin wrap, and herbal oil." },
+          { name: "Russian Cuticle Care Upgrade", price: "+₹600", duration: "+15 min", description: "Precision dry cuticle detailing for immaculate polish borders." },
+          { name: "Warm Paraffin Moisture Upgrade", price: "+₹600", duration: "+15 min", description: "Deep warmth therapy for cracked heels and dry cuticles." }
         ]
       },
       {
         name: "Custom Hand-Painted Nail Art",
-        description: "Specialized creative designs by our resident nail artists Davina Hunter and Rhys Orion.",
+        description: "Bespoke minimalist, festive, and bridal designs by Artist Sample Four and Artist Sample Eight.",
         items: [
-          { name: "French Tips", price: "$10", duration: "15 min", description: "Crisp classic, micro, or colored french smile lines." },
-          { name: "Cat Eye Magnetic Polish", price: "$5", duration: "10 min", description: "Velvet magnetic optical shimmer effect." },
-          { name: "Chrome Dusting", price: "$5", duration: "10 min", description: "Mirrored glazed donut, silver, or rose gold chrome." },
-          { name: "Tier 1 Nail Art (1–2 Nails)", price: "$5 – $10", duration: "15 min", description: "Minimalist accent art, geometric lines, or single charms." },
-          { name: "Tier 2 Nail Art (3–4 Nails)", price: "$15", duration: "30 min", description: "Multiple accent designs, florals, foils, or marbling." },
-          { name: "Tier 3 Nail Art (Full Set)", price: "$25", duration: "45 min", description: "Custom hand-painted designs on every nail, basic 3D gems, or intricate swirls." },
-          { name: "Tier 4 Nail Art (Master Editorial)", price: "$35+", duration: "60+ min", description: "Advanced 3D character art, extensive bling, multi-technique chrome and charms." }
+          { name: "Classic / Micro French Tips", price: "₹400", duration: "15 min", description: "Crisp classic, micro, or pastel French smile lines." },
+          { name: "Cat Eye Magnetic Velvet", price: "₹250", duration: "10 min", description: "Dimensional magnetic shimmer effect." },
+          { name: "Glazed Pearl / Chrome Dusting", price: "₹250", duration: "10 min", description: "Iridescent pearl, champagne, or rose-gold chrome finish." },
+          { name: "Tier 1 Nail Art (1–2 Nails)", price: "₹250 – ₹450", duration: "15 min", description: "Minimalist accent lines, gold leaf, or delicate dots." },
+          { name: "Tier 2 Nail Art (3–4 Nails)", price: "₹650", duration: "30 min", description: "Multiple botanical motifs, marbling, or textured foils." },
+          { name: "Tier 3 Nail Art (Full Set)", price: "₹1,100", duration: "45 min", description: "Custom hand-painted artwork across all ten nails." },
+          { name: "Tier 4 Bridal / Editorial Art", price: "₹1,600+", duration: "60+ min", description: "Intricate 3D accents, pearl embellishments, and multi-layered bridal artistry." }
         ]
       }
     ],
     faqs: [
       {
-        question: "Why does Prana not offer acrylic or dip powder?",
-        answer: "Traditional acrylic and dip powder systems contain strong chemical fumes (MMA, EMA) and require aggressive electric sanding that weakens the natural nail plate over time. We choose Dazzle Dry, Sundara HEMA-free gel, and Gel-X full tips to preserve natural nail integrity and maintain a clean, breathable salon atmosphere."
+        question: "Why does Demo Salon avoid traditional monomer acrylics and dip powders?",
+        answer:
+          "Conventional acrylics and dip systems release harsh chemical fumes and require aggressive e-file thinning that weakens natural nails. Our 9-Free quick-dry polish, 21-Free HEMA-free gel, and soft Gel-X extensions keep both your nails and our air clean."
       },
       {
-        question: "How long does Dazzle Dry really take to dry?",
-        answer: "Dazzle Dry dries completely rock-hard within 5 minutes of your top coat application—with zero UV lamp needed! You can dig for keys or put on closed-toe shoes right away without smudging."
+        question: "How quickly does the 9-Free polish dry?",
+        answer:
+          "It sets completely rock-hard in 5 minutes after top coat—with zero UV lamp required—so you can reach into your handbag without worrying about smudges."
       }
     ]
   },
   {
     id: "lashes-brows-waxing",
     slug: "lashes-brows-waxing",
-    title: "Lashes, Eyebrows & Full Body Waxing",
-    subtitle: "Borboleta Faux Mink Extensions, Brow Lamination & Gentle Waxing",
-    description: "Enhance your natural features with precision lash artistry and gentle hair removal. We use premium Borboleta ultra-soft faux mink lashes and climate-resilient adhesives tailored for Colorado's dry elevation.",
-    philosophy: "From undetectable classic lashes to bold volume and architectural brow lamination, our licensed estheticians customize every curve, length, and shade to highlight your natural eyes without daily makeup.",
-    heroImage: "/images/service_lashes.jpg",
+    title: "Lashes, Eyebrows & Gentle Waxing",
+    subtitle: "Faux Mink Extensions, Brow Lamination & Sensitive-Skin Waxing",
+    description:
+      "Frame your natural features with feather-light lash extensions, brow architecture, and soothing botanical waxing tailored for comfortable, low-redness results.",
+    philosophy:
+      "From subtle lash lifts to airy hybrid sets and sculpted brow lamination, our estheticians customise curl, length, and tone so you look effortlessly polished without daily mascara.",
+    heroImage: "/images/demo-service-lashes.svg",
     featuredBadge: "Brow & Lash Studio",
-    productsUsed: ["Borboleta Faux Mink Lashes", "Borboleta Climate-Resistant Adhesives", "Gentle Strip & Hard Body Waxes", "Vegetable-Based Brow Tints"],
+    productsUsed: [
+      "Ultra-Soft Faux Mink Lash Fibers",
+      "Humidity-Balanced Sensitive Adhesives",
+      "Chamomile & Azulene Gentle Waxes",
+      "Botanical Vegetable Brow Tints"
+    ],
     serviceGroups: [
       {
         name: "Lash Extensions & Lifts",
-        description: "Soft, feather-light lashes customized to your eye shape. (Special: $50 off new full sets!).",
+        description: "Featherweight lashes customised to your eye shape. (Sample Intro Offer available).",
         items: [
-          { name: "Full Set Classic Lashes", price: "$160", duration: "120 min", description: "One lash extension applied to each natural lash for an elegant, mascara-free look." },
-          { name: "Full Set Hybrid Lashes", price: "$200", duration: "135 min", description: "A balanced blend of classic single lashes and fluffy volume fans for texture and fullness." },
-          { name: "Full Set Volume Lashes", price: "$245", duration: "150 min", description: "Lightweight handmade fans applied to each lash for dramatic fluff and depth." },
-          { name: "Lash Fill (< 14 Days)", price: "$85 – $95", duration: "60 min", levels: "Classic $85 | Hybrid $90 | Volume $95", description: "Bi-weekly fill to replace naturally shed lashes." },
-          { name: "Lash Fill (< 21 Days)", price: "$95 – $115", duration: "75 min", levels: "Classic $95 | Hybrid $105 | Volume $115", description: "3-week maintenance fill to restore full density." },
-          { name: "Lash Lift & Tint", price: "$110", duration: "60 min", description: "Perms your natural lashes upwards and tints them deep black for 6-8 weeks of natural curl." },
-          { name: "Lash Lift Only", price: "$85", duration: "45 min", description: "Elevates and curls natural lashes." },
-          { name: "Lash Tint Only", price: "$30", duration: "25 min", description: "Deep black or dark brown tint for natural lashes." },
-          { name: "Lash Removal", price: "$40", duration: "30 min", description: "Gentle solvent removal that preserves natural lash health." }
+          { name: "Full Set Classic Lashes", price: "₹4,800", duration: "120 min", description: "One ultra-fine extension per natural lash for soft, everyday definition." },
+          { name: "Full Set Hybrid Lashes", price: "₹5,800", duration: "135 min", description: "A wispy blend of classic strands and handmade volume fans for airy fullness." },
+          { name: "Full Set Volume Lashes", price: "₹6,800", duration: "150 min", description: "Soft, lightweight handmade fans for plush, camera-ready depth." },
+          { name: "Lash Fill (< 14 Days)", price: "₹2,400 – ₹2,900", duration: "60 min", levels: "Classic ₹2,400 | Hybrid ₹2,650 | Volume ₹2,900", description: "Two-week refresh to replace naturally shed lashes." },
+          { name: "Lash Fill (< 21 Days)", price: "₹2,900 – ₹3,500", duration: "75 min", levels: "Classic ₹2,900 | Hybrid ₹3,200 | Volume ₹3,500", description: "Three-week maintenance fill to restore full density." },
+          { name: "Lash Lift & Tint", price: "₹3,200", duration: "60 min", description: "Gently curls natural lashes upward with deep black tint lasting 6–8 weeks." },
+          { name: "Lash Lift Only", price: "₹2,500", duration: "45 min", description: "Lifts and curls your natural lashes without extensions." },
+          { name: "Lash Tint Only", price: "₹1,000", duration: "25 min", description: "Rich jet-black or espresso tint for natural lashes." },
+          { name: "Gentle Lash Removal", price: "₹1,200", duration: "30 min", description: "Conditioning cream removal that protects natural lash roots." }
         ]
       },
       {
-        name: "Eyebrows & Facial Waxing",
-        description: "Framing your facial structure with clean symmetry.",
+        name: "Eyebrows & Facial Grooming",
+        description: "Balanced brow mapping to complement your natural bone structure.",
         items: [
-          { name: "Brow Wax & Mapping", price: "$30", duration: "20 min", description: "Custom eyebrow shaping and mapping to flatter your brow bone." },
-          { name: "Brow Tint", price: "$30", duration: "20 min", description: "Defines pale or sparse brows with custom semi-permanent tint." },
-          { name: "Brow Lamination", price: "$75", duration: "45 min", description: "Realigns hair direction for a fuller, feathery, brushed-up brow shape." },
-          { name: "Brow Lamination & Tint", price: "$100", duration: "60 min", description: "Complete brow transformation: lamination, shaping, and rich tint." },
-          { name: "Lip Wax", price: "$15", duration: "15 min", description: "Smooth, quick upper lip hair removal." }
+          { name: "Brow Wax, Threading & Mapping", price: "₹850", duration: "20 min", description: "Precision brow shaping tailored to your facial symmetry." },
+          { name: "Brow Tint", price: "₹950", duration: "20 min", description: "Soft botanical tint to add fullness to sparse brows." },
+          { name: "Brow Lamination", price: "₹2,600", duration: "45 min", description: "Smooths and sets brow hairs into a fuller, brushed-up silhouette." },
+          { name: "Brow Lamination & Tint", price: "₹3,400", duration: "60 min", description: "Complete brow transformation: lamination, shaping, and custom tint." },
+          { name: "Upper Lip & Chin Gentle Wax", price: "₹450", duration: "15 min", description: "Quick, low-temperature soothing wax for delicate facial skin." }
         ]
       },
       {
-        name: "Full Body Waxing",
-        description: "Professional body hair removal using soothing waxes that protect skin sensitivity.",
+        name: "Full Body Gentle Waxing",
+        description: "Low-heat chamomile and aloe waxes formulated to minimise redness and ingrowns.",
         items: [
-          { name: "Bikini Line", price: "$35", duration: "25 min", description: "Clean removal along the panty line." },
-          { name: "Bikini Full", price: "$45", duration: "35 min", description: "Front bikini area cleaned with minimal leave-behind." },
-          { name: "Brazilian Wax", price: "$75", duration: "45 min", description: "Complete hair removal from front to back with gentle soothing care." },
-          { name: "Underarms", price: "$30", duration: "20 min", description: "Quick and clean underarm waxing." },
-          { name: "Half Arm / Full Arm", price: "$45 / $60", duration: "30 / 45 min", description: "Smooth hair removal for both arms." },
-          { name: "Lower Leg / Full Leg", price: "$50 / $80", duration: "45 / 60 min", description: "Silky legs with ingrown-minimizing aftercare." },
-          { name: "Chest / Back Wax", price: "$55 / $65", duration: "40 min", description: "Broad area smoothing for men and women." }
+          { name: "Bikini Line", price: "₹1,100", duration: "25 min", description: "Neat, comfortable grooming along the bikini line." },
+          { name: "Bikini Full", price: "₹1,500", duration: "35 min", description: "Clean front bikini waxing with calming aloe aftercare." },
+          { name: "Brazilian Wax", price: "₹2,400", duration: "45 min", description: "Complete gentle waxing with soothing botanical post-care." },
+          { name: "Underarms", price: "₹850", duration: "20 min", description: "Quick, comfortable underarm hard-wax service." },
+          { name: "Half Arm / Full Arm", price: "₹1,200 / ₹1,800", duration: "30 / 45 min", description: "Smooth hair removal leaving skin soft and hydrated." },
+          { name: "Half Leg / Full Leg", price: "₹1,500 / ₹2,500", duration: "45 / 60 min", description: "Silky finish with ingrown-preventing tea tree lotion." },
+          { name: "Chest / Back Wax", price: "₹1,800 / ₹2,200", duration: "40 min", description: "Broad-area smoothing with calming botanical mist." }
         ]
       }
     ],
     faqs: [
       {
-        question: "How long should my hair be before waxing?",
-        answer: "For both body and bikini waxing, hair should be roughly 1/4 inch long (about the length of a grain of rice), typically 2 to 3 weeks after your last shave."
+        question: "How long should hair growth be before waxing?",
+        answer:
+          "About 1/4 inch (roughly the length of a grain of rice), usually 2 to 3 weeks after shaving, gives our low-heat wax the cleanest grip."
       },
       {
-        question: "How do I take care of my lash extensions in Colorado's dry climate?",
-        answer: "We use adhesives formulated to perform in Colorado's dry atmosphere. We advise avoiding water and steam for the first 24 hours, brushing lashes daily with a clean spoolie, and using only oil-free facial cleansers."
+        question: "How do lash extensions hold up in humid weather?",
+        answer:
+          "We cure with humidity-calibrated, low-fume adhesives. Avoid steam for the first 24 hours, brush daily with a clean spoolie, and stick to oil-free cleansers."
       }
     ]
   },
@@ -535,37 +594,45 @@ export const serviceCategories: ServiceCategory[] = [
     id: "makeup",
     slug: "makeup",
     title: "Professional Makeup Artistry & Lessons",
-    subtitle: "Custom Event Makeup, Natural Bridal Looks & Hands-On Education",
-    description: "Makeup tailored to highlight your natural features rather than masking them. From glowing event makeup to personalized 1-on-1 artistry lessons that give you everyday confidence.",
-    philosophy: "Whether you want effortless everyday minimalism or long-lasting glam for an editorial shoot or gala, our artist creates photo-ready looks tailored to your complexion and comfort level.",
-    heroImage: "/images/service_makeup.jpg",
+    subtitle: "Luminous Event Makeup, Bridal Looks & Hands-On Education",
+    description:
+      "Skin-first makeup designed to celebrate natural undertones and features rather than masking them—from effortless cocktail glam to 1-on-1 personal artistry lessons.",
+    philosophy:
+      "Whether you are attending a celebration, reception, or editorial shoot, we build breathable, long-wear coverage that photographs beautifully without caking or flashback.",
+    heroImage: "/images/demo-service-makeup.svg",
     featuredBadge: "Artistry Studio",
-    productsUsed: ["Clean & Mineral Cosmetics", "Hypoallergenic Formulations", "Professional Photo-Ready Setting Sprays", "Weightless Strip Lashes"],
+    productsUsed: [
+      "Undertone-True Clean Foundations",
+      "Hypoallergenic Mineral Pigments",
+      "Humidity-Proof Setting Mists",
+      "Weightless Silk Lash Strips"
+    ],
     serviceGroups: [
       {
         name: "Application Services",
-        description: "Flawless applications for events, photography, and celebrations.",
+        description: "Luminous, long-wear applications for celebrations, milestones, and photography.",
         items: [
-          { name: "Full Face Makeup", price: "$135", duration: "60 min", description: "A professional, polished look customized to your skin and outfit for any special occasion." },
-          { name: "Bridal Makeup (In-Salon)", price: "$150", duration: "75 min", description: "Luxurious, photo-stable bridal makeup designed to wear flawlessly through tears, hugs, and dancing." },
-          { name: "Child Makeup Application", price: "$75", duration: "30 min", description: "A light, age-appropriate touch for flower girls, dancers, or milestones." },
-          { name: "Add-On Strip Lashes", price: "$25", duration: "15 min", description: "Hand-applied natural or fluttery strip lashes with comfortable flex band." }
+          { name: "Full Occasion / Party Makeup", price: "₹6,500", duration: "60 min", description: "Polished, skin-like finish tailored to your outfit, lighting, and undertone." },
+          { name: "Bridal Makeup (In-Salon)", price: "₹18,000", duration: "90 min", description: "Long-wear bridal artistry crafted to stay radiant through ceremonies and receptions." },
+          { name: "Junior / Guest Touch-Up", price: "₹2,200", duration: "30 min", description: "Light, age-appropriate shimmer and lip tint for younger guests." },
+          { name: "Add-On Custom Strip Lashes", price: "₹850", duration: "15 min", description: "Weightless faux-mink strip lashes trimmed to your eye shape." }
         ]
       },
       {
-        name: "Personalized Makeup Lessons",
-        description: "Hands-on guidance where you learn the actual techniques, brush handling, and color theory for your face.",
+        name: "Personalised Makeup Lessons",
+        description: "Hands-on 1-on-1 coaching covering undertone matching, brush technique, and everyday speed.",
         items: [
-          { name: "60-Minute Lesson (2 Techniques)", price: "$105", duration: "60 min", description: "Learn 2 key techniques (e.g., flawless everyday skin and natural brow mapping) to streamline your morning ritual." },
-          { name: "90-Minute Lesson (3 Techniques)", price: "$150", duration: "90 min", description: "Master 3 customized techniques: complexion correction, eye contouring, and blush placement." },
-          { name: "120-Minute Masterclass (Full Face)", price: "$200", duration: "120 min", description: "A comprehensive head-to-toe masterclass creating a complete, wearable full face with your personal makeup bag reviewed." }
+          { name: "60-Minute Lesson (2 Techniques)", price: "₹3,800", duration: "60 min", description: "Master two essentials such as seamless under-eye concealing and effortless daily brow/lip balance." },
+          { name: "90-Minute Lesson (3 Techniques)", price: "₹5,200", duration: "90 min", description: "Learn complexion prep, soft smokey kohl placement, and sculpted blush draping." },
+          { name: "120-Minute Masterclass (Full Face)", price: "₹6,800", duration: "120 min", description: "Complete day-to-evening masterclass including a personalised audit of your own makeup kit." }
         ]
       }
     ],
     faqs: [
       {
-        question: "Should I bring my own makeup to a makeup lesson?",
-        answer: "Yes! We encourage clients to bring their current makeup bag and brushes. We'll show you what to keep, what might not be suiting your skin tone, and how to utilize what you already own alongside professional artist techniques."
+        question: "Should I bring my own makeup bag to a lesson?",
+        answer:
+          "Yes! Bring the products and brushes you already own so we can audit your shades, show you how to use them effectively, and recommend only genuine gaps."
       }
     ]
   },
@@ -573,68 +640,78 @@ export const serviceCategories: ServiceCategory[] = [
     id: "bridal",
     slug: "bridal",
     title: "Bridal Experience & Wedding Packages",
-    subtitle: "Complete Bridal Hair, Makeup, Pre-Wedding Spa & On-Location Travel",
-    description: "Full-service wedding beauty packages in Centennial, Colorado and the Denver Tech Center (DTC). We specialize in calm, punctual wedding timelines so you feel completely radiant, pampered, and grounded on your wedding day.",
-    philosophy: "We can host your bridal party in our spacious boutique salon or travel throughout Colorado upon request. Every package is curated to take the stress out of wedding preparations.",
-    heroImage: "/images/bridal_radiance_suite.jpg",
+    subtitle: "Complete Bridal Hair, Draping, Makeup, Pre-Wedding Spa & Travel",
+    description:
+      "Serene, punctual wedding beauty packages in Sample City and nearby venues. We handle bridal hair, floral styling, draping, and pre-wedding botanical glow rituals.",
+    philosophy:
+      "Host your bridal party in our private suite or invite our senior artists on-location to your wedding venue. Every timeline is planned down to the minute for a calm, joyful morning.",
+    heroImage: "/images/demo-service-bridal.svg",
     featuredBadge: "Luxury Wedding Packages",
-    productsUsed: ["L'ANZA & Davines Long-Wear Styling", "Photo-Grade Clean Makeup", "Sundari Pre-Wedding Skincare", "Borboleta Hybrid Lashes"],
+    productsUsed: [
+      "Humidity-Proof Long-Wear Makeup",
+      "Fresh Floral & Hairpin Styling",
+      "Pre-Bridal Botanical Skincare",
+      "Faux Mink Hybrid Lashes"
+    ],
     serviceGroups: [
       {
         name: "Curated Bridal Packages",
-        description: "Comprehensive beauty journeys from engagement shoots to honeymoon departure.",
+        description: "Thoughtful beauty journeys from pre-bridal prep to reception night.",
         items: [
           {
-            name: "Wedding Day Glow",
-            price: "$300 (+$50 for bride)",
+            name: "Wedding Day Glow (Hair + Makeup + Draping)",
+            price: "₹22,000 (+₹4,500 for bride)",
             duration: "Day-of priority",
-            description: "Flawless wedding hairstyle + long-wear bridal makeup application. Includes detailed consultation and day-of priority timing."
+            description: "Signature bridal hairstyle with floral placement, draping, and high-definition bridal makeup."
           },
           {
             name: "Renew & Relax Pre-Wedding Spa",
-            price: "$205 (Value: $230 • Save $25)",
+            price: "₹7,500 (Value: ₹8,700 • Save ₹1,200)",
             duration: "120 min",
-            description: "Prepare skin and mind before the big day: 60-Minute Custom Facial + 60-Minute Therapeutic Relaxation Massage."
+            description: "Calm wedding-week nerves with a 60-Min Kumkumadi Glow Facial + 60-Min Aromatherapy Relaxation Massage."
           },
           {
             name: "Honeymoon Prep Package",
-            price: "$275 (Value: $315 • Save $40)",
+            price: "₹9,800 (Value: ₹11,300 • Save ₹1,500)",
             duration: "150 min",
-            description: "Smooth skin and wake-up ready beauty: Brow Wax + Lip Wax + Underarm Wax + Bikini Wax + Hybrid Lash Extensions."
+            description: "Brow Shaping + Upper Lip + Underarms + Bikini Wax + Hybrid Lash Extensions."
           },
           {
-            name: "The Complete Prana Bridal Experience",
-            price: "$900 (Value: $1,000 • Save $100)",
+            name: "The Complete Demo Salon Bridal Experience",
+            price: "₹34,000 (Value: ₹38,000 • Save ₹4,000)",
             duration: "Multi-day journey",
-            description: "The ultimate luxury bridal prep: Bridal Hair + Bridal Makeup + 60-min Massage + 60-min Facial + Brow, Lip, Underarm & Bikini Wax + Hybrid Lash Extensions + Gel Manicure & Dazzle Dry Spa Pedicure."
+            description:
+              "Complete bridal prep: Bridal Hair, Draping & Makeup + 60-min Massage + 60-min Glow Facial + Full Waxing + Hybrid Lash Extensions + Gel Manicure & Spa Pedicure."
           }
         ]
       },
       {
-        name: "Bridal A La Carte & Enhancements",
-        description: "Custom add-ons for brides and bridal parties.",
+        name: "Bridal À La Carte & Enhancements",
+        description: "Custom previews and add-ons for brides and wedding guests.",
         items: [
-          { name: "Bridal Trial Hairstyle", price: "$125", duration: "75 min", description: "Test updo, romantic waves, or veil placement before the wedding day." },
-          { name: "Bridal Trial Makeup", price: "$125", duration: "75 min", description: "Full preview makeup application to perfect your exact wedding day look." },
-          { name: "Volume Lash Extension Upgrade", price: "+$75", description: "Adds lush volume fans to pre-wedding lash sets." },
-          { name: "Extend Massage or Facial to 90 Min", price: "+$50", description: "Deepen relaxation leading up to wedding festivities." }
+          { name: "Bridal Trial Hairstyle & Draping", price: "₹4,500", duration: "75 min", description: "Preview bun, waves, and floral styling before the wedding." },
+          { name: "Bridal Trial Makeup", price: "₹5,500", duration: "75 min", description: "Full complexion and eye preview tailored to your bridal attire." },
+          { name: "Volume Lash Extension Upgrade", price: "+₹2,000", description: "Upgrade pre-wedding lash set to airy handmade volume fans." },
+          { name: "Extend Massage or Facial to 90 Min", price: "+₹1,600", description: "Deepen pre-wedding relaxation with extra treatment time." }
         ]
       }
     ],
     faqs: [
       {
-        question: "Does your bridal team travel on-site?",
-        answer: "Yes! While we love hosting bridal parties in our private salon in Centennial, our team travels to venues throughout Centennial, Denver Tech Center, Denver Metro, and Colorado mountain destinations upon inquiry."
+        question: "Does your bridal team travel to wedding venues?",
+        answer:
+          "Yes! In addition to our private bridal suite in Sample Area, our senior team travels across Sample City and surrounding destination venues upon request."
       },
       {
-        question: "How far in advance should I book my bridal services?",
-        answer: "We recommend reserving your wedding date 4 to 9 months in advance, especially for prime Colorado summer and autumn wedding weekends. Trials are typically scheduled 4 to 8 weeks before the wedding."
+        question: "How early should I reserve my wedding dates?",
+        answer:
+          "We recommend booking 3 to 6 months ahead for peak wedding dates, with trials scheduled 4 to 6 weeks before the ceremony."
       }
     ]
   }
 ];
 
-export interface PranaPlan {
+export interface SalonPlan {
   id: string;
   name: string;
   price: string;
@@ -649,71 +726,81 @@ export interface PranaPlan {
   recommendedFor: string;
 }
 
-export const pranaPlans: PranaPlan[] = [
+export type PranaPlan = SalonPlan;
+
+export const salonPlans: SalonPlan[] = [
   {
     id: "essential-glow",
     name: "Essential Glow Plan",
-    price: "$100",
+    price: "₹4,500",
     period: "per month",
     badge: "Most Popular",
-    tagline: "Monthly restorative rituals to maintain healthy beauty routines.",
-    description: "Designed for consistent, foundational self-care. Choose one core salon or spa ritual each month, plus enjoy exclusive retail savings and priority booking.",
+    tagline: "Monthly restorative rituals to keep hair, skin, and nails thriving.",
+    description:
+      "Built for effortless, consistent self-care. Choose one core salon or spa ritual each month and enjoy member savings on retail and extra visits.",
     monthlyInclusions: [
       "Choice of ONE monthly core service:",
-      "• 50-Minute Swedish Relaxation Massage",
-      "• 50-Minute Custom Ayurvedic Facial (Age-Defying, Brightening, or Healing)",
-      "• Classic / Dazzle Dry Spa Manicure & Pedicure Duo",
-      "• Bi-weekly Lash Fill (Classic)",
-      "• Haircut & Deep Conditioning Blowout Experience"
+      "• 60-Minute Swedish Relaxation Massage",
+      "• 50-Minute Custom Botanical Facial (Age-Defying, Kumkumadi, or Neem)",
+      "• 9-Free Quick-Dry Manicure & Pedicure Duo",
+      "• Bi-weekly Classic Lash Fill",
+      "• Precision Haircut & Conditioning Blowout"
     ],
     memberPerks: [
-      "10% off all retail products (Davines, Surface, Sundari, Loma, Banyan)",
-      "10% off any additional services booked during the month",
+      "10% off all botanical retail products in our boutique",
+      "10% off any additional salon services booked during the month",
       "Unused monthly treatments roll over as long as membership is active",
-      "Option to gift 1 rollover service per year to a friend or family member",
-      "Priority seasonal booking for holidays and prime weekend slots"
+      "Gift 1 rollover credit per year to a friend or family member",
+      "Priority weekend and seasonal appointment slots"
     ],
-    rolloverPolicy: "Never lose a treatment. If life gets busy, your monthly service credits roll over into the next month without expiration as an active member.",
+    rolloverPolicy:
+      "Never lose a ritual. If a month gets busy, unused service credits roll over automatically without expiry while your plan is active.",
     upgradeOptions: [
-      "Upgrade to Deep Tissue or 75-min Ayurvedic Massage: +$25",
-      "Upgrade to Gel-X or Hard Gel Nails: +$25",
-      "Upgrade to Hybrid / Volume Lash Fill: +$15–$25"
+      "Upgrade to Deep Tissue or 75-min Signature Massage: +₹1,000",
+      "Upgrade to Gel-X or Hard Gel Nails: +₹1,000",
+      "Upgrade to Hybrid / Volume Lash Fill: +₹600–₹1,000"
     ],
-    recommendedFor: "Anyone committed to monthly wellness, low-stress skin maintenance, and consistent relaxation."
+    recommendedFor:
+      "Guests committed to calm monthly wellness, glowing skin maintenance, and consistent stress relief."
   },
   {
     id: "radiance-deluxe",
     name: "Radiance Deluxe Plan",
-    price: "$150",
+    price: "₹6,800",
     period: "per month",
     badge: "Ultimate Wellness",
-    tagline: "Expanded, multi-category luxury care with premium inclusions.",
-    description: "Our premier membership offering full access to extended massages, advanced Ayurvedic skincare, custom nail art, and higher-tier lash services.",
+    tagline: "Expanded, multi-category luxury care with generous VIP privileges.",
+    description:
+      "Our flagship membership offering extended 75–80 minute botanical rituals, colour touch-ups, Russian gel nails, and higher-tier lash care.",
     monthlyInclusions: [
       "Choice of ONE premier deluxe service each month:",
-      "• 75-Minute Signature Ayurveda Massage with herbal oils & custom enhancements",
-      "• 80-Minute Age Defying or Brightening Glow Facial with Kansa wand & Marma therapy",
-      "• Gel Manicure + Dazzle Dry Pedicure with Ayurvedic Spa Upgrade",
+      "• 75-Minute Signature Massage with warm herbal oils & enhancement",
+      "• 80-Minute Age Defying or Kumkumadi Facial with Kansa wand therapy",
+      "• HEMA-Free Gel Manicure + Botanical Spa Pedicure Upgrade",
       "• Hybrid or Volume Lash Fill",
-      "• All-Over Hair Color Touch-Up with Botanical Gloss & Scalp Treatment"
+      "• Root Colour Touch-Up with Botanical Gloss & Scalp Treatment"
     ],
     memberPerks: [
-      "15% off all retail products in our boutique",
-      "15% off all additional services and add-on treatments",
-      "Complimentary birthday upgrade or add-on enhancement during your birth month",
-      "Unused service credits roll over indefinitely while active",
+      "15% off all boutique haircare and botanical skincare products",
+      "15% off all additional services and enhancements",
+      "Complimentary birthday ritual upgrade during your birth month",
+      "Unused credits roll over indefinitely while active",
       "Transfer up to 2 unused credits per year to loved ones",
-      "Complimentary beverage service & priority VIP rescheduling"
+      "Priority concierge scheduling and welcome herbal elixir bar"
     ],
-    rolloverPolicy: "All monthly credits accumulate automatically. Credits never expire while membership is active.",
+    rolloverPolicy:
+      "All monthly credits accumulate seamlessly and never expire while your membership remains active.",
     upgradeOptions: [
-      "Upgrade to 90-Minute Therapeutic Deep Tissue: +$25",
-      "Tier 3 / Tier 4 Custom Nail Art: +$15",
-      "Haircut add-on with color service: +$35"
+      "Upgrade to 90-Minute Therapeutic Deep Tissue: +₹1,000",
+      "Tier 3 / Tier 4 Custom Nail Art: +₹750",
+      "Haircut add-on with colour service: +₹1,200"
     ],
-    recommendedFor: "Clients who prioritize comprehensive, multi-service beauty rituals and want the highest level of savings and personalization."
+    recommendedFor:
+      "Guests who enjoy comprehensive multi-category rituals and maximum value on colour, skincare, and spa care."
   }
 ];
+
+export const pranaPlans = salonPlans;
 
 export interface TeamMember {
   id: string;
@@ -730,99 +817,145 @@ export interface TeamMember {
 
 export const teamMembers: TeamMember[] = [
   {
-    id: "jessica-de-somma",
-    name: "Jessica De Somma",
+    id: "stylist-sample-one",
+    name: "Stylist Sample One",
     role: "Founder & Master Hair Stylist",
-    levelTitle: "Master Stylist Level 4",
-    bio: "Jessica began styling hair in 2012 along the beaches of New Jersey, refining techniques on thick, wavy hair and blonding in Philadelphia before taking master classes at Vidal Sassoon in New York for precision cutting and creative color. After a life-changing journey through southern India and studies in Ayurvedic holistic health at Kripalu, Jessica founded Prana to unite high-performance hair artistry with deep respect for nature and health-first salon practices.",
-    specialties: ["Lived-In Balayage", "Corrective Color", "Vidal Sassoon Precision Cutting", "Ayurvedic Holistic Health", "Sustainable Salon Leadership"],
-    instagramHandle: "@pranabeautyandwellnessalon",
-    instagramUrl: "https://www.instagram.com/pranabeautyandwellnessalon?igsh=MTc1ZjI3dTNycjNndg==",
-    image: "/images/team_jessica.jpg",
+    levelTitle: "Master Stylist Level 4 (Sample)",
+    bio: "Sample placeholder bio: began hair artistry training in 2013 and completed advanced precision cutting and colour residencies before founding Demo Salon in Sample City to unite architectural hair design with fume-free botanical care.",
+    specialties: [
+      "Lived-In Balayage",
+      "Corrective Colour",
+      "Precision Layered Cutting",
+      "Botanical Scalp Care",
+      "Sustainable Salon Leadership"
+    ],
+    instagramHandle: "@stylist.sample1",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-hair.svg",
     bookingUrl: "#"
   },
   {
-    id: "ashley-izaguirre",
-    name: "Ashley Izaguirre",
+    id: "specialist-sample-two",
+    name: "Specialist Sample Two",
     role: "Lead Esthetician & Lash Artist",
-    levelTitle: "Licensed Esthetician & Wax Specialist",
-    bio: "Educated at Avalon Institute, Ashley turned her lifelong love of skincare and aesthetics into a passionate career. She specializes in Borboleta faux mink lash extensions, precision eyebrow lamination, custom mapping, and gentle waxing, creating personalized looks ranging from natural enhancement to glamorous drama.",
-    specialties: ["Borboleta Lash Extensions", "Lash Lifts & Tints", "Eyebrow Lamination & Mapping", "Full Body Waxing", "Ayurvedic Facials"],
-    instagramHandle: "@ashley.thelashstylist",
-    instagramUrl: "https://www.instagram.com/ashley.thelashstylist?igsh=MWg1aWF2Yjh2NjNobw==",
-    image: "/images/team_ashley.jpg",
+    levelTitle: "Esthetician & Lash Specialist (Sample)",
+    bio: "Sample placeholder bio: trained in holistic skin aesthetics and lash artistry, specialising in feather-light faux mink lash sets, brow lamination, and gentle botanical facials.",
+    specialties: [
+      "Faux Mink Lash Extensions",
+      "Lash Lifts & Tints",
+      "Brow Lamination & Mapping",
+      "Gentle Body Waxing",
+      "Botanical Facials"
+    ],
+    instagramHandle: "@esthetician.sample2",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-skin.svg",
     bookingUrl: "#"
   },
   {
-    id: "billy-conklin",
-    name: "Billy Conklin",
-    role: "Hair Stylist",
-    levelTitle: "Hair Stylist Level 2",
-    bio: "Originally from New York, Billy spent years in Breckenridge in culinary management before moving to Denver to follow his passion for hair. Trained at Paul Mitchell and sharpened through intensive salon apprenticeships, Billy specializes in blonding, dimensional color, rich toning, long layered cuts, and crisp clipper cuts.",
-    specialties: ["Blonding & Highlights", "Color Correction & Filling", "Long Layered Haircuts", "Clipper Cuts", "Toning & Glazing"],
-    instagramHandle: "@getyourhurdid",
-    instagramUrl: "https://www.instagram.com/getyourhurdid/",
-    image: "/images/team_billy.jpg",
+    id: "stylist-sample-three",
+    name: "Stylist Sample Three",
+    role: "Senior Hair Colorist & Stylist",
+    levelTitle: "Hair Stylist Level 2 (Sample)",
+    bio: "Sample placeholder bio: brings 6+ years of salon artistry in lived-in caramel balayage, dimensional brunettes, gloss toning, textured layers, and crisp scissor tailoring.",
+    specialties: [
+      "Caramel & Honey Balayage",
+      "Colour Correction",
+      "Long Layered Haircuts",
+      "Clipper & Fade Detailing",
+      "Gloss Toning"
+    ],
+    instagramHandle: "@colorist.sample3",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-hair.svg",
     bookingUrl: "#"
   },
   {
-    id: "davina-hunter",
-    name: "Davina Hunter",
-    role: "Nail Artist",
-    levelTitle: "Nail Artist & Natural Nail Specialist",
-    bio: "A Colorado native with a heart for nail wellness, Davina guides clients along their natural nail journey. Known for meticulous European cuticle care, long-wearing Dazzle Dry systems, and beautiful bridal sets, Davina creates a soothing VIP atmosphere for every client.",
-    specialties: ["Natural Nail Health", "Dazzle Dry 5-Minute Polish", "Sundara HEMA-Free Gel", "Bridal Nails", "Spa Pedicures"],
-    instagramHandle: "@davinacamille",
-    instagramUrl: "https://www.instagram.com/davinacamille/",
-    image: "/images/team_davina.jpg",
+    id: "artist-sample-four",
+    name: "Artist Sample Four",
+    role: "Nail Artist & Care Specialist",
+    levelTitle: "Clean Nail & Cuticle Specialist (Sample)",
+    bio: "Sample placeholder bio: passionate about fume-free nail wellness, specialising in meticulous Russian dry cuticle care, 5-minute 9-Free manicures, and delicate bridal nail sets.",
+    specialties: [
+      "Natural Nail Health",
+      "9-Free Quick-Dry Polish",
+      "HEMA-Free Gel",
+      "Bridal Nail Sets",
+      "Botanical Spa Pedicures"
+    ],
+    instagramHandle: "@nails.sample4",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-nails.svg",
     bookingUrl: "#"
   },
   {
-    id: "erika-martinez",
-    name: "Erika Martinez",
+    id: "specialist-sample-five",
+    name: "Specialist Sample Five",
     role: "Skincare Specialist & Stylist",
-    levelTitle: "Skincare Specialist, Hair Stylist Level 1",
-    bio: "Trained at Emily Griffith Technical College, Erika pairs cosmetology with targeted skincare expertise. She crafts empowering hairstyles, customized haircuts, and soothing botanical skincare treatments designed to elevate clients' daily confidence.",
-    specialties: ["Botanical Skincare", "Hair Styling & Blowouts", "Custom Haircuts", "Facial Treatments"],
-    instagramHandle: "@glammbyerika",
-    instagramUrl: "https://www.instagram.com/glammbyerika?igsh=YnowY3lreWQwNDUw",
-    image: "/images/team_erika.jpg",
+    levelTitle: "Skincare Specialist, Level 1 (Sample)",
+    bio: "Sample placeholder bio: pairs modern cosmetology with calming botanical facial rituals, bouncy signature blowouts, effortless everyday haircuts, and soothing clarifying facials.",
+    specialties: [
+      "Botanical Skincare",
+      "Signature Blowouts",
+      "Custom Haircuts",
+      "Clarifying Facials"
+    ],
+    instagramHandle: "@skincare.sample5",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-skin.svg",
     bookingUrl: "#"
   },
   {
-    id: "cassandra-johnson",
-    name: "Cassandra Johnson",
-    role: "Licensed Massage Therapist & Doula",
-    levelTitle: "LMT & Certified Doula",
-    bio: "Cassandra has over 7 years of clinical massage experience and is also a certified doula. Known for her calm, deeply respectful demeanor, she personalizes every session to client tension patterns—blending Ayurvedic herbal oils, cupping, and nurturing prenatal care.",
-    specialties: ["Signature Ayurveda Massage", "Prenatal & Postnatal Care", "Deep Tissue Therapy", "Myofascial Cupping", "Reflexology"],
-    instagramHandle: "@pranabeautyandwellnessalon",
-    instagramUrl: "https://www.instagram.com/pranabeautyandwellnessalon?igsh=MTc1ZjI3dTNycjNndg==",
-    image: "/images/team_cassandra.jpg",
+    id: "therapist-sample-six",
+    name: "Therapist Sample Six",
+    role: "Spa Bodywork & Maternal Therapist",
+    levelTitle: "Certified Spa & Prenatal Specialist (Sample)",
+    bio: "Sample placeholder bio: with 8+ years of spa bodywork experience, customises every relaxation, deep tissue, and prenatal bolster session using warm botanical oils and acupressure.",
+    specialties: [
+      "Signature Spa Massage",
+      "Prenatal & Postnatal Care",
+      "Deep Tissue Therapy",
+      "Myofascial Cupping",
+      "Bronze Bowl Reflexology"
+    ],
+    instagramHandle: "@spa.sample6",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-spa.svg",
     bookingUrl: "#"
   },
   {
-    id: "yvonne-renee",
-    name: "Yvonne Renee",
-    role: "Senior Hair Stylist & Nail Artist",
-    levelTitle: "Hair Stylist Level 1 & Nail Artist (29 Years Exp.)",
-    bio: "With 29 years of distinguished salon experience, Yvonne graduated from Aveda Institute in Denver under the inspiration of Horst Rechelbacher's Ayurvedic philosophy. She brings decades of blonding expertise, designer haircuts, barbering, and sustainable product mastery.",
-    specialties: ["Lived-In Color", "Custom Blonding", "Designer Updos", "Barbering & Precision Cuts", "Ayurvedic Hair Philosophy"],
-    instagramHandle: "@yvonne_renee_hologram",
-    instagramUrl: "https://www.instagram.com/yvonne_renee_hologram/",
-    image: "/images/team_yvonne.jpg",
+    id: "stylist-sample-seven",
+    name: "Stylist Sample Seven",
+    role: "Senior Hair Stylist & Bridal Expert",
+    levelTitle: "Hair Stylist Level 3 (Sample Senior)",
+    bio: "Sample placeholder bio: nearly two decades in salon styling, blending classic botanical haircare with architectural cuts, grey-blending colour, and intricate bridal styling.",
+    specialties: [
+      "Lived-In Colour",
+      "Grey Blending",
+      "Bridal Hair & Draping",
+      "Precision Cuts",
+      "Botanical Hair Rituals"
+    ],
+    instagramHandle: "@bridal.sample7",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-hair.svg",
     bookingUrl: "#"
   },
   {
-    id: "rhys-orion",
-    name: "Rhys Orion",
-    role: "Master Nail Artist & Gel-X Specialist",
-    levelTitle: "Gel-X & Hand-Painted Nail Art Specialist",
-    bio: "Growing up in a salon environment and licensed since 2017, Rhys brings sensory-friendly, accessible care and boundary-pushing creativity to Prana. Rhys thrives in detailed hand-painted 3D art, chrome aesthetics, and durable Gel-X extensions.",
-    specialties: ["Apres Gel-X Extensions", "Intricate Hand-Painted Nail Art", "3D Nail Design & Charms", "Sensory-Inclusive Appointments"],
-    instagramHandle: "@nineinchnail.ed",
-    instagramUrl: "https://www.instagram.com/nineinchnail.ed/",
-    image: "/images/team_rhys.jpg",
+    id: "artist-sample-eight",
+    name: "Artist Sample Eight",
+    role: "Master Nail Art & Gel-X Specialist",
+    levelTitle: "Gel-X & Nail Art Specialist (Sample)",
+    bio: "Sample placeholder bio: brings sensory-friendly, unhurried hospitality and editorial precision to custom Gel-X extensions, chrome finishes, and hand-painted 3D nail art.",
+    specialties: [
+      "Soft Gel-X Extensions",
+      "Hand-Painted Nail Art",
+      "3D Bridal & Festive Nails",
+      "Sensory-Inclusive Visits"
+    ],
+    instagramHandle: "@nailart.sample8",
+    instagramUrl: "https://instagram.com",
+    image: "/images/demo-avatar-nails.svg",
     bookingUrl: "#"
   }
 ];
@@ -839,50 +972,51 @@ export interface ClientReview {
 export const clientReviews: ClientReview[] = [
   {
     id: "review-1",
-    author: "Ashley M.",
-    service: "Color Correction & Blonding",
+    author: "Client Sample A",
+    service: "Colour Correction & Caramel Balayage",
     rating: 5,
-    providerMentioned: "Billy Conklin",
-    text: "I came in with a serious color correction need and Billy BLEW AWAY ANY EXPECTATIONS I had going in. I figured it would take at least 3 visits to go back to Blonde and I can't begin to tell you how amazed and thrilled I am at the magic he created! I feel like myself again, I'm so happy! I've barely left the salon and have received so many compliments. DON'T HESITATE! Book with Billy ❤️"
+    providerMentioned: "Stylist Sample Three",
+    text: "Sample review: I walked in worried about uneven previous dye, and Stylist Sample Three transformed my hair in a single session. The warm caramel balayage looks effortless and there were zero surprise charges at checkout."
   },
   {
     id: "review-2",
-    author: "Rachel K.",
-    service: "Hair Extensions & Lived-in Color",
+    author: "Client Sample B",
+    service: "Precision Cut & Botanical Colour",
     rating: 5,
-    providerMentioned: "Jessica De Somma",
-    text: "I've been going to Prana Beauty and Wellness Salon since it opened. I've actually been an extension and highlight client of Jessica even before she opened Prana. She is so meticulous with her services and actively listens to what you are looking to achieve with your hair style, a true master stylist. And you will have a great time while you are there! Jessica is ethical and takes immense pride in her salon, services, and her team. I'm telling everyone!"
+    providerMentioned: "Stylist Sample One",
+    text: "Sample review: Stylist Sample One really listens to how your hair behaves before picking up scissors. My layered cut still falls gracefully two months later, and the ammonia-free colour smells gentle instead of harsh."
   },
   {
     id: "review-3",
-    author: "Sarah L.",
-    service: "Bridal Nails & Gel Care",
+    author: "Client Sample C",
+    service: "Bridal Nails & HEMA-Free Gel",
     rating: 5,
-    providerMentioned: "Davina Hunter",
-    text: "Davina is the only person I trust with my nails anymore. She even did my nails for my wedding and they were perfect! She is so talented and her passion for her art shows! Plus I love going to Prana in general. It is always such a relaxing and fun experience! Everyone there is so friendly and always makes me feel like a VIP! Can't recommend Davina or Prana enough!"
+    providerMentioned: "Artist Sample Four",
+    text: "Sample review: Artist Sample Four did my event nails and they stayed immaculate through every celebration! The studio has zero acrylic fumes, and the dry cuticle detailing made my hands look photo-ready."
   },
   {
     id: "review-4",
-    author: "Elena G.",
-    service: "Dazzle Dry Manicure & Pedicure",
+    author: "Client Sample D",
+    service: "9-Free Quick-Dry Manicure & Pedicure",
     rating: 5,
-    providerMentioned: "Nail Care Team",
-    text: "I was so excited to try Dazzle Dry nail polish that is carried at Prana Salon. My manicure lasted close to 3 weeks! I did not have any chips and could remove it with regular polish remover. Dazzle Dry is clean, fast drying, and long lasting. The salon atmosphere is peaceful and natural."
+    providerMentioned: "Sample Nail Care Team",
+    text: "Sample review: Loved trying the 5-minute quick-dry polish at Demo Salon. No UV lamp, zero chemical smell, and it lasted over two weeks without chipping. The herbal welcome tea makes it feel like a retreat."
   },
   {
     id: "review-5",
-    author: "Megan T.",
-    service: "Haircut & Custom Consultation",
+    author: "Client Sample E",
+    service: "Spa Massage & Glow Facial",
     rating: 5,
-    providerMentioned: "Jessica De Somma",
-    text: "Jessica, the owner of Prana, is a perfect match for anyone looking for a knowledgeable, talented and caring hair stylist! She takes time to consult with you about what hair care needs you have and what she thinks she should do to meet those needs. I had a cut that needed fixed and Jessica not only fixed it, she gave me one of the best cuts I have ever had! I felt taken care of and trusted her. Still loving my haircut a month later!"
+    providerMentioned: "Therapist Sample Six",
+    text: "Sample review: Therapist Sample Six's warm herbal oil massage melted weeks of desk stiffness in one afternoon. Paired with the Kansa wand facial, my skin had a calm, rested glow for days."
   },
   {
     id: "review-6",
-    author: "Kendra W.",
-    service: "Salon Environment & Healing Haircare",
+    author: "Client Sample F",
+    service: "Sanctuary Atmosphere & Lash Lift",
     rating: 5,
-    text: "Unbelievably satisfying customer service and atmosphere. Healing haircare and fashionable earth-minded choices. Truly a sanctuary in Centennial."
+    providerMentioned: "Specialist Sample Two",
+    text: "Sample review: Truly a quiet oasis off 100 Demo Street in Sample City. Specialist Sample Two's lash lift gave my natural lashes an effortless curl, and the entire space feels thoughtful and unhurried."
   }
 ];
 
@@ -900,63 +1034,63 @@ export const lookbookItems: LookbookItem[] = [
     id: "lb-1",
     title: "Lived-In Dimensional Honey Balayage",
     category: "Hair",
-    image: "/images/balayage_hair_art.jpg",
-    description: "Seamless dimensional blonde with soft natural waves and botanical shine.",
-    stylist: "Jessica De Somma & Billy Conklin"
+    image: "/images/demo-lookbook-balayage.svg",
+    description: "Seamless dimensional caramel and honey waves with ammonia-free botanical gloss.",
+    stylist: "Stylist Sample One & Stylist Sample Three"
   },
   {
     id: "lb-2",
-    title: "Centennial Salon Sanctuary",
+    title: "Sample City Botanical Sanctuary",
     category: "Atmosphere",
-    image: "/images/luxury_salon_sanctuary.jpg",
-    description: "Arched illuminated mirrors, travertine stone, and calming potted olive trees.",
+    image: "/images/demo-lookbook-sanctuary.svg",
+    description: "Placeholder salon interior: arched backlit mirrors, travertine stone, and calm greenery."
   },
   {
     id: "lb-3",
-    title: "Traditional Bronze Kansa & Herbal Oils",
+    title: "Botanical Kansa & Herbal Facial Ritual",
     category: "Skincare",
-    image: "/images/ayurvedic_kansa_ritual.jpg",
-    description: "Ayurvedic bronze Kansa wand massage with organic neem, Brahmi, and warm herbal oils.",
-    stylist: "Ashley Izaguirre & Erika Martinez"
+    image: "/images/demo-service-skincare.svg",
+    description: "Traditional bronze Kansa wand ritual with organic neem, Brahmi, and warm oils.",
+    stylist: "Specialist Sample Two & Specialist Sample Five"
   },
   {
     id: "lb-4",
-    title: "Clean Dazzle Dry Botanical Manicure",
+    title: "Clean 9-Free Botanical Manicure",
     category: "Nails",
-    image: "/images/clean_dazzle_manicure.jpg",
-    description: "Flawless cuticle Russian care with 5-minute rock-hard non-toxic polish.",
-    stylist: "Davina Hunter & Rhys Orion"
+    image: "/images/demo-service-nails.svg",
+    description: "Flawless Russian dry cuticle care with 5-minute quick-dry non-toxic polish.",
+    stylist: "Artist Sample Four & Artist Sample Eight"
   },
   {
     id: "lb-5",
-    title: "Colorado Mountain Bridal Suite",
+    title: "Floral & Ivory Bridal Suite",
     category: "Bridal",
-    image: "/images/bridal_radiance_suite.jpg",
-    description: "Romantic bridal updo, glowing natural makeup, and bespoke floral accents.",
-    stylist: "Prana Bridal Team"
+    image: "/images/demo-service-bridal.svg",
+    description: "Fresh floral hair styling, silk draping, and luminous long-wear bridal makeup.",
+    stylist: "Demo Salon Bridal Team"
   },
   {
     id: "lb-6",
-    title: "Serene Ayurvedic Spa Sanctuary",
+    title: "Serene Spa Bodywork Room",
     category: "Atmosphere",
-    image: "/images/massage_ayurvedic_spa.jpg",
-    description: "Warm basalt stones, aromatic jasmine, and organic linen massage table.",
-    stylist: "Cassandra Johnson"
+    image: "/images/demo-service-massage.svg",
+    description: "Warm basalt stones, botanical oil infusions, and organic linen spa sanctuary.",
+    stylist: "Therapist Sample Six"
   },
   {
     id: "lb-7",
-    title: "Organic Hair Color Alchemy Bar",
+    title: "Botanical Hair Colour Apothecary",
     category: "Hair",
-    image: "/images/hair_color_alchemy.jpg",
-    description: "Handcrafted plant-based color formulations with L'ANZA Healing Color.",
-    stylist: "Jessica De Somma"
+    image: "/images/demo-service-hair.svg",
+    description: "Hand-blended hibiscus, amla, and plant-based colour formulations.",
+    stylist: "Stylist Sample One"
   },
   {
     id: "lb-8",
-    title: "Borboleta Fluffy Volume Lashes",
+    title: "Featherlight Volume Lashes & Brow Lamination",
     category: "Lashes",
-    image: "/images/lookbook_4.jpg",
-    description: "Lightweight faux mink lash fans customized for eye shape.",
-    stylist: "Ashley Izaguirre"
+    image: "/images/demo-service-lashes.svg",
+    description: "Humidity-balanced faux mink lash fans customised for natural eye framing.",
+    stylist: "Specialist Sample Two"
   }
 ];

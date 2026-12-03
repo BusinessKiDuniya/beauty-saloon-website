@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Volume2, VolumeX, Sparkles, Music } from "lucide-react";
+import { Volume2, VolumeX, Music } from "lucide-react";
+import { useClient } from "@/context/ClientContext";
 
 export default function SanctuaryAmbienceBar() {
+  const { client } = useClient();
   const [isPlaying, setIsPlaying] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const oscillator1Ref = useRef<OscillatorNode | null>(null);
@@ -100,7 +102,7 @@ export default function SanctuaryAmbienceBar() {
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
             </div>
             <p className="text-[11px] text-[#5C5E58] mt-0.5">
-              Experience the gentle 432Hz acoustic harmonic resonance played inside our Centennial spa sanctuary.
+              Experience the gentle 432Hz acoustic harmonic resonance played inside our {client.businessInfo.address.city} spa sanctuary.
             </p>
           </div>
         </div>

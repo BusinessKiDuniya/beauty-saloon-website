@@ -1,4 +1,4 @@
-export interface PranaPlan {
+export interface SalonPlan {
   id: string;
   name: string;
   price: string;
@@ -12,3 +12,5 @@ export interface PranaPlan {
   upgradeOptions: string[];
   recommendedFor: string;
 }
+
+export type PranaPlan = SalonPlan;

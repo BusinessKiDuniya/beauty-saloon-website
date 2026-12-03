@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, Sparkles } from "lucide-react";
+import { useClient } from "@/context/ClientContext";
 
 export default function CareersForm() {
+  const { client } = useClient();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -47,9 +49,9 @@ export default function CareersForm() {
         setStatus("error");
         setFeedbackMsg(json.error || "Failed to submit application.");
       }
-    } catch (err: any) {
+    } catch {
       setStatus("error");
-      setFeedbackMsg("Network error. Please email pranabeautyandwellness@gmail.com.");
+      setFeedbackMsg(`Network error. Please email ${client.businessInfo.email}.`);
     }
   };
 
@@ -83,7 +85,7 @@ export default function CareersForm() {
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            placeholder="Your name"
+            placeholder="Applicant Sample (Demo)"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -98,7 +100,7 @@ export default function CareersForm() {
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            placeholder="you@domain.com"
+            placeholder="applicant@demosalon.example"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -114,7 +116,7 @@ export default function CareersForm() {
             type="tel"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            placeholder="(303) 000-0000"
+            placeholder="8384067060"
             className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors"
           />
         </div>
@@ -200,7 +202,7 @@ export default function CareersForm() {
           required
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          placeholder="What kind of environment are you looking for? What excites you about Prana's sustainable and holistic approach?"
+          placeholder={`What kind of environment are you looking for? What excites you about ${client.shortName}'s sustainable and holistic approach?`}
           className="w-full bg-[#FFFDF8] border border-[#EDE7DD] text-[#292A27] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-[#2B4035] transition-colors resize-none"
         />
       </div>

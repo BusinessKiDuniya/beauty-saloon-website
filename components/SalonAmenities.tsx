@@ -1,9 +1,12 @@
 "use client";
 
 import React from "react";
-import { Coffee, Wind, Recycle, Car, VolumeX, Leaf, ShieldCheck, Heart } from "lucide-react";
+import { Coffee, Wind, Recycle, Car, VolumeX, Leaf } from "lucide-react";
+import { useClient } from "@/context/ClientContext";
 
 export default function SalonAmenities() {
+  const { client } = useClient();
+  const addr = client.businessInfo.address;
   const amenities = [
     {
       icon: Coffee,
@@ -17,13 +20,13 @@ export default function SalonAmenities() {
     },
     {
       icon: Recycle,
-      title: "Green Circle Salons Certified",
-      description: "Hair clippings, foils, and color tubes are repurposed sustainably to clean ocean oil spills and renew soil."
+      title: "Zero-Waste Botanical Collective",
+      description: "Hair clippings, foils, and colour tubes are sorted and repurposed sustainably to enrich soil and divert salon waste."
     },
     {
       icon: Car,
-      title: "Free Storefront Parking",
-      description: "Convenient storefront parking directly in front of our Arapahoe Road entrance with zero parking meters."
+      title: "Easy Storefront & Valet Parking",
+      description: `Convenient storefront and valet parking directly outside our ${addr.street} entrance in ${addr.city}.`
     },
     {
       icon: VolumeX,
@@ -32,8 +35,8 @@ export default function SalonAmenities() {
     },
     {
       icon: Leaf,
-      title: "Brands That Give Back",
-      description: "Featuring Surface Haircare (10% of proceeds support World Vision children) and Davines organic formulas."
+      title: "Clean Botanical Brands",
+      description: "Featuring Davines sustainable haircare, ammonia-free glosses, and classical Ayurvedic oils."
     }
   ];
 
@@ -47,7 +50,7 @@ export default function SalonAmenities() {
           A Sanctuary Built Around Your Comfort
         </h2>
         <p className="text-xs sm:text-sm text-[#5C5E58] leading-relaxed">
-          From the moment you step through our doors in Centennial, Colorado, every detail is curated to nurture your peace of mind and body.
+          From the moment you step through our doors in {addr.city}, {addr.state}, every detail is curated to nurture your peace of mind and body.
         </p>
       </div>
 

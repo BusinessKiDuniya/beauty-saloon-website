@@ -2,12 +2,10 @@
 
 import React, { useState, useRef, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Sparkles,
   MoveHorizontal,
   CheckCircle2,
-  ArrowRight,
 } from "lucide-react";
 import BookButton from "@/components/BookButton";
 
@@ -16,7 +14,7 @@ interface BeforeAfterSliderProps {
 }
 
 export default function BeforeAfterSlider({
-  shortName = "Prana",
+  shortName = "Demo Salon",
 }: BeforeAfterSliderProps) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -94,8 +92,8 @@ export default function BeforeAfterSlider({
               {/* AFTER IMAGE: Full container */}
               <div className="absolute inset-0">
                 <Image
-                  src="/images/after.png"
-                  alt="After: Shoulder-length dimensional highlighted hairstyle"
+                  src="/images/demo-after.svg"
+                  alt="After: Dimensional highlighted hairstyle placeholder"
                   fill
                   priority
                   draggable={false}
@@ -116,8 +114,8 @@ export default function BeforeAfterSlider({
                 }}
               >
                 <Image
-                  src="/images/before.png"
-                  alt="Before: Long, straight brown-to-blonde hairstyle"
+                  src="/images/demo-before.svg"
+                  alt="Before: Unstyled hair placeholder"
                   fill
                   priority
                   draggable={false}
@@ -146,9 +144,55 @@ export default function BeforeAfterSlider({
             </p>
           </div>
 
-          {/* Keep your existing transformation details in this column */}
-          <div className="lg:col-span-4 space-y-6">
-            {/* Move your existing blueprint card and booking buttons here */}
+          {/* Transformation Details Blueprint Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="bg-[#F8F6F1] rounded-2xl p-5 sm:p-6 border border-[#EDE7DD] space-y-4">
+              <div className="space-y-1">
+                <span className="text-[11px] uppercase tracking-widest text-[#B5A18D] font-bold">
+                  TRANSFORMATION BLUEPRINT
+                </span>
+                <h3 className="font-serif text-2xl font-medium text-[#2B4035]">
+                  {shortName} Lived-In Caramel Gloss
+                </h3>
+                <p className="text-xs text-[#5C5E58] leading-relaxed">
+                  Neutralizes brassy mid-lengths while protecting natural cuticle elasticity with plant-derived bond builders.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs pt-2 border-t border-[#EDE7DD]">
+                <div className="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#EDE7DD]">
+                  <span className="text-[10px] uppercase text-[#A8B39F] font-semibold block">Duration</span>
+                  <span className="font-semibold text-[#292A27]">150 – 180 min</span>
+                </div>
+                <div className="bg-[#FFFDF8] p-2.5 rounded-xl border border-[#EDE7DD]">
+                  <span className="text-[10px] uppercase text-[#A8B39F] font-semibold block">From</span>
+                  <span className="font-semibold text-[#2B4035]">₹7,500+</span>
+                </div>
+              </div>
+
+              <ul className="space-y-2 text-xs text-[#5C5E58] pt-1">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2B4035] shrink-0 mt-0.5" />
+                  <span>Ammonia-free gloss toner included</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2B4035] shrink-0 mt-0.5" />
+                  <span>Plant-based bond protector & masque</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2B4035] shrink-0 mt-0.5" />
+                  <span>Seamless 4–6 month grow-out</span>
+                </li>
+              </ul>
+
+              <BookButton
+                variant="primary"
+                className="w-full py-3 text-xs sm:text-sm"
+                prefill={{ service: "hair", note: "Lived-In Balayage & Gloss Transformation" }}
+              >
+                Book This Transformation
+              </BookButton>
+            </div>
           </div>
         </div>
       </div>

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, Sparkles, Clock, Check, ChevronDown } from "lucide-react";
-import { ServiceCategory, ServiceItem, businessInfo } from "@/data/siteData";
+import { ArrowRight, Calendar, Sparkles, Clock } from "lucide-react";
+import { ServiceCategory, ServiceItem } from "@/data/siteData";
+import { useClient } from "@/context/ClientContext";
 
 interface ServiceCardProps {
   category?: ServiceCategory;
@@ -17,7 +18,7 @@ export default function ServiceCard({
   item,
   variant = "standard"
 }: ServiceCardProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const { openBookingModal } = useClient();
 
   // Variant 1: Large Photographic Feature Card
   if (variant === "feature" && category) {
@@ -80,14 +81,14 @@ export default function ServiceCard({
               <ArrowRight className="w-4 h-4" />
             </Link>
 
-            <span
-              role="button"
-              aria-disabled="true"
-              className="px-4 py-2 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm pointer-events-auto select-none booking-disabled-cursor opacity-95"
-              title="Online appointment booking opening soon"
+            <button
+              type="button"
+              onClick={() => openBookingModal({ service: category.slug })}
+              className="px-4 py-2 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
+              title="Open demo appointment request"
             >
               <Calendar className="w-3.5 h-3.5 text-[#B5A18D]" /> Book Service
-            </span>
+            </button>
           </div>
         </div>
       </div>
@@ -132,14 +133,14 @@ export default function ServiceCard({
               <ArrowRight className="w-3 h-3" />
             </Link>
 
-            <span
-              role="button"
-              aria-disabled="true"
-              className="text-[#5C5E58] font-medium flex items-center gap-1 pointer-events-auto select-none booking-disabled-cursor opacity-90"
-              title="Online appointment booking opening soon"
+            <button
+              type="button"
+              onClick={() => openBookingModal({ service: category.slug })}
+              className="text-[#5C5E58] hover:text-[#2B4035] font-medium flex items-center gap-1 cursor-pointer transition-colors"
+              title="Open demo appointment request"
             >
               <Calendar className="w-3 h-3 text-[#A8B39F]" /> Book
-            </span>
+            </button>
           </div>
         </div>
       </div>
@@ -177,15 +178,15 @@ export default function ServiceCard({
         )}
 
         <div className="pt-2 flex justify-end">
-          <span
-            role="button"
-            aria-disabled="true"
-            className="text-xs font-semibold text-[#2B4035] inline-flex items-center gap-1 pointer-events-auto select-none booking-disabled-cursor opacity-90"
-            title="Online appointment booking opening soon"
+          <button
+            type="button"
+            onClick={() => openBookingModal({ note: `Interested in: ${item.name} (${item.price})` })}
+            className="text-xs font-semibold text-[#2B4035] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            title="Open demo appointment request"
           >
             <span>Book this treatment</span>
             <ArrowRight className="w-3 h-3" />
-          </span>
+          </button>
         </div>
       </div>
     );

@@ -11,7 +11,7 @@ import { clientReviews as defaultReviews } from "@/data/siteData";
 export default function ReviewsContent() {
   const { client } = useClient();
   const reviews = client?.reviews?.length ? client.reviews : defaultReviews;
-  const shortName = client?.shortName || "Prana";
+  const shortName = client?.shortName || "Demo Salon";
 
   return (
     <div className="py-12 sm:py-20 space-y-16 sm:space-y-24">

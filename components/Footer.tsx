@@ -7,23 +7,19 @@ import {
   Phone,
   Mail,
   Clock,
-  Sparkles,
   ArrowUpRight,
-  ShieldCheck,
   Recycle,
   Calendar
 } from "lucide-react";
 import { InstagramIcon, FacebookIcon, YoutubeIcon, TikTokIcon } from "@/components/SocialIcons";
 import { useClient } from "@/context/ClientContext";
-import { businessInfo as defaultBusinessInfo, serviceCategories as defaultServiceCategories } from "@/data/siteData";
+import { businessInfo as defaultBusinessInfo } from "@/data/siteData";
 
 export default function Footer() {
   const currentYear = 2026;
-  const { client } = useClient();
+  const { client, openBookingModal } = useClient();
   const info = client?.businessInfo || defaultBusinessInfo;
-  const shortName = client?.shortName || "Prana";
-  const fullName = client?.name || "Prana Beauty & Wellness Salon";
-  const categories = client?.services || defaultServiceCategories;
+  const shortName = client?.shortName || "Demo Salon";
   const sustain = client?.businessInfo?.sustainability || defaultBusinessInfo.sustainability;
 
   return (
@@ -52,7 +48,7 @@ export default function Footer() {
                 `Rooted in intentional care, ${shortName} brings together thoughtful beauty services and restorative wellness in ${info.address.city}, ${info.address.state}. Beauty with intention and sustainable self-care.`}
             </p>
 
-            {/* Green Circle Salons Partner Badge */}
+            {/* Sustainability Collective Badge */}
             <div className="bg-[#2B4035]/70 border border-[#3D5648] p-3.5 rounded-xl flex items-start gap-3 max-w-sm">
               <Recycle className="w-5 h-5 text-[#A8B39F] shrink-0 mt-0.5" />
               <div>
@@ -167,12 +163,12 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-[#DDE3D9]">
               <li>
                 <Link href="/about" className="hover:text-[#FFFDF8] hover:underline transition-colors">
-                  About Prana & Story
+                  About {shortName} & Story
                 </Link>
               </li>
               <li>
                 <Link href="/plans" className="hover:text-[#FFFDF8] hover:underline transition-colors">
-                  Prana Plans ($100 & $150)
+                  {shortName} Plans (₹4,500 & ₹6,800)
                 </Link>
               </li>
               <li>
@@ -186,24 +182,19 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/reviews" className="hover:text-[#FFFDF8] hover:underline transition-colors">
-                  Client Reviews
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-[#FFFDF8] hover:underline transition-colors">
                   Location & Hours
                 </Link>
               </li>
               <li className="pt-2">
-                <span
-                  role="button"
-                  aria-disabled="true"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#A8B39F] text-[#1E2D25] pointer-events-auto select-none booking-disabled-cursor opacity-90"
-                  title="Online appointment booking opening soon"
+                <button
+                  type="button"
+                  onClick={() => openBookingModal()}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#A8B39F] hover:bg-[#C7CFC2] text-[#1E2D25] cursor-pointer transition-colors"
+                  title="Open demo appointment request"
                 >
                   <Calendar className="w-3 h-3" /> Book Online
-                </span>
+                </button>
               </li>
             </ul>
           </div>
@@ -258,12 +249,12 @@ export default function Footer() {
                 </div>
                 <div className="text-[11px] space-y-0.5 text-[#DDE3D9]">
                   <div className="flex justify-between">
-                    <span>Mon, Wed, Thu, Fri:</span>
-                    <span>9am – 8pm (Wed 10am)</span>
+                    <span>Sun, Mon, Wed, Thu:</span>
+                    <span>10:00am – 8:00pm</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Sat & Sun:</span>
-                    <span>9am – 6pm</span>
+                    <span>Fri & Sat:</span>
+                    <span>9:30am – 9:00pm</span>
                   </div>
                   <div className="flex justify-between text-[#A8B39F]">
                     <span>Tuesday:</span>
@@ -276,16 +267,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Policies */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A8B39F]">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A8B39F] text-center md:text-left">
           <div>
-            © {currentYear} {info.name}. All rights reserved. {info.address.city}, {info.address.state}.
+            © {currentYear} {info.name} (Demo Site). Dummy salon name, staff, location &amp; sample pricing. {info.address.city}, {info.address.state}.
           </div>
-          <div className="flex items-center space-x-6 text-[11px]">
-            <span>Vidal Sassoon & Paul Mitchell Trained</span>
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1.5 text-[11px]">
+            <span>Botanical Colour & Precision Cuts</span>
             <span>•</span>
-            <span>Green Circle Salons</span>
+            <span>Zero-Waste Collective</span>
             <span>•</span>
-            <span>Sundari & Davines</span>
+            <span>Ayurveda & Clean Nails</span>
             <span>•</span>
             <Link href="/contact#policies" className="hover:text-[#FFFDF8] underline">
               Policies & Terms

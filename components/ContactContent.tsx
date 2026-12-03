@@ -1,17 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   MapPin,
   Phone,
   Mail,
   Clock,
-  Calendar,
   Sparkles,
-  ArrowRight,
   ShieldAlert,
-  HelpCircle
+  MessageCircle
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
@@ -22,7 +19,7 @@ import { businessInfo as defaultBusinessInfo } from "@/data/siteData";
 export default function ContactContent() {
   const { client } = useClient();
   const info = client?.businessInfo || defaultBusinessInfo;
-  const shortName = client?.shortName || "Prana";
+  const whatsappDigits = info.phone.replace(/\D/g, "");
 
   return (
     <div className="py-12 sm:py-20 space-y-16 sm:space-y-24">
@@ -83,7 +80,7 @@ export default function ContactContent() {
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wider text-[#A8B39F] font-semibold">
-                      Telephone / Text
+                      Telephone / WhatsApp
                     </div>
                     <a
                       href={`tel:${info.phone}`}
@@ -91,9 +88,14 @@ export default function ContactContent() {
                     >
                       {info.displayPhone}
                     </a>
-                    <span className="text-xs text-[#5C5E58]">
-                      Call or text anytime for scheduling assistance
-                    </span>
+                    <a
+                      href={`https://wa.me/${whatsappDigits}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-[#2B4035] hover:underline inline-flex items-center gap-1 mt-1"
+                    >
+                      <MessageCircle className="w-3 h-3" /> Message on WhatsApp →
+                    </a>
                   </div>
                 </div>
 
@@ -142,7 +144,7 @@ export default function ContactContent() {
               {/* Booking CTA */}
               <div className="pt-2">
                 <BookButton className="w-full justify-center">
-                  Online Booking Opening Soon
+                  Request Demo Appointment
                 </BookButton>
               </div>
             </div>
@@ -168,7 +170,7 @@ export default function ContactContent() {
       </section>
 
       {/* Guest Policies & Helpful Information */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="policies" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="bg-[#EDE7DD]/50 rounded-3xl p-8 sm:p-12 border border-[#DACFC2] space-y-8">
           <SectionHeading
             badge="PEACE OF MIND"

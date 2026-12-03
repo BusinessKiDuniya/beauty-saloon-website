@@ -1,16 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  Sparkles,
   CheckCircle2,
-  Heart,
-  Users,
-  ShieldCheck,
-  Recycle,
-  Phone,
-  Mail,
   ArrowRight
 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
@@ -18,9 +10,9 @@ import CareersForm from "@/components/CareersForm";
 import { businessInfo } from "@/data/siteData";
 
 export const metadata: Metadata = {
-  title: "Join Our Team | Hair Stylist Booth Rental & Careers in Centennial, CO",
+  title: "Join Our Team | Hair Stylist Chair Rental & Careers (Demo)",
   description:
-    "Explore booth rental and hairstylist career opportunities at Prana Beauty & Wellness Salon in Centennial, CO. Join a supportive, eco-friendly community of hair, skin, massage, lash, and nail artists."
+    "Explore sample chair rental and hairstylist career opportunities at Demo Beauty Salon & Spa in Sample City. Join a supportive, eco-conscious community of hair, skin, spa, lash, and nail artists."
 };
 
 export default function CareersPage() {
@@ -35,7 +27,7 @@ export default function CareersPage() {
     },
     {
       title: "Certified Sustainable Environment",
-      desc: "We are an official Green Circle Salon. Your clients will love knowing their visits support environmental renewal."
+      desc: "We partner with local Indian zero-waste recyclers so your studio visits support environmental renewal."
     },
     {
       title: "Independence with Community Support",
@@ -59,7 +51,7 @@ export default function CareersPage() {
               </span>
             </h1>
             <p className="text-sm sm:text-base text-[#5C5E58] leading-relaxed max-w-xl">
-              At Prana Beauty & Wellness, we believe the right environment can transform the way you feel about coming to work. Whether you&apos;re looking for the freedom of booth rental to grow your own business or the support of a collaborative team, there&apos;s a path for you at Prana.
+              At Demo Beauty Salon &amp; Spa, we believe the right environment can transform the way you feel about coming to work. Whether you&apos;re looking for the freedom of independent chair rental to grow your own clientele or the mentorship of a collaborative team, there&apos;s a path for you here.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
@@ -73,7 +65,7 @@ export default function CareersPage() {
                 href={`tel:${businessInfo.phone}`}
                 className="px-6 py-3.5 rounded-full bg-[#EDE7DD] hover:bg-[#DACFC2] text-[#292A27] font-semibold text-sm border border-[#DACFC2] transition-colors"
               >
-                Call Jessica Directly
+                Call Salon Desk Directly
               </a>
             </div>
           </div>
@@ -81,8 +73,8 @@ export default function CareersPage() {
           <div className="lg:col-span-5 relative">
             <div className="relative h-[380px] sm:h-[460px] rounded-3xl overflow-hidden shadow-xl border border-[#EDE7DD]">
               <Image
-                src="/images/careers_team.jpg"
-                alt="Prana Beauty and Wellness Salon Team Community"
+                src="/images/demo-careers-team.svg"
+                alt="Demo Beauty Salon & Spa Team Placeholder"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -112,7 +104,7 @@ export default function CareersPage() {
                 Booth Rental Opportunity
               </h3>
               <p className="text-xs sm:text-sm text-[#5C5E58] leading-relaxed">
-                If you have built a clientele you love and want full control over your schedule and income, booth rental at Prana provides the perfect home.
+                If you have built a clientele you love and want full control over your schedule and income, independent chair rental at Demo Salon provides the perfect sanctuary.
               </p>
             </div>
 
@@ -131,7 +123,7 @@ export default function CareersPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#A8B39F] shrink-0 mt-0.5" />
-                <span>Green Circle Salon recycling partnership included for all your waste</span>
+                <span>Zero-waste botanical recycling included for all your station waste</span>
               </li>
             </ul>
 
@@ -167,7 +159,7 @@ export default function CareersPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#A8B39F] shrink-0 mt-0.5" />
-                <span>Vidal Sassoon and advanced cutting/color mentorship from Jessica</span>
+                <span>Architectural precision cutting and colour mentorship from senior stylists</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#A8B39F] shrink-0 mt-0.5" />
@@ -192,12 +184,12 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Why Professionals Love Prana */}
+      {/* Why Professionals Love Demo Salon */}
       <section className="bg-[#EDE7DD]/50 py-16 sm:py-24 border-y border-[#EDE7DD]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <SectionHeading
             eyebrow="COMMUNITY VALUES"
-            title="What Makes Prana Different"
+            title="What Makes Our Salon Different"
             description="A clean, calm, supportive culture where artists thrive."
             align="center"
           />
@@ -231,7 +223,7 @@ export default function CareersPage() {
               Start the Conversation
             </h2>
             <p className="text-xs sm:text-sm text-[#5C5E58] leading-relaxed">
-              All inquiries are strictly confidential. Fill out this brief form and our founder Jessica will reach out to schedule a private tour.
+              All inquiries are strictly confidential. Fill out this brief form and our salon leadership team will reach out to schedule a private studio tour.
             </p>
           </div>
 

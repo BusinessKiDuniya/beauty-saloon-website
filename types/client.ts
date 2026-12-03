@@ -1,6 +1,6 @@
 import { BusinessInfo } from "./business";
 import { ServiceCategory } from "./services";
-import { PranaPlan } from "./plans";
+import { SalonPlan } from "./plans";
 import { TeamMember } from "./team";
 import { ClientReview } from "./reviews";
 import { LookbookItem } from "./lookbook";
@@ -55,7 +55,7 @@ export interface ClientProfile {
   announcement: ClientAnnouncement;
   aboutStory: ClientAboutStory;
   services: ServiceCategory[];
-  plans: PranaPlan[];
+  plans: SalonPlan[];
   team: TeamMember[];
   reviews: ClientReview[];
   lookbook: LookbookItem[];

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <defs>
+    <linearGradient id="avBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5F0EB"/>
+      <stop offset="100%" stop-color="#F5F8F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#avBg)"/>
+  <circle cx="95" cy="95" r="70" fill="#D5E5DE" opacity="0.45"/>
+  <circle cx="515" cy="145" r="52" fill="#D5E5DE" opacity="0.35"/>
+
+  <!-- Avatar Circle Silhouette (like screenshot 2) -->
+  <circle cx="300" cy="220" r="88" fill="#FFFFFF" stroke="#B7CEC4" stroke-width="2.5"/>
+  <clipPath id="avClip">
+    <circle cx="300" cy="220" r="84"/>
+  </clipPath>
+  <g clip-path="url(#avClip)">
+    <circle cx="300" cy="200" r="29" fill="#3B6E68" opacity="0.88"/>
+    <path d="M244 306 C244 256 268 238 300 238 C332 238 356 256 356 306 Z" fill="none" stroke="#2B4035" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small Beauty Salon Specialty Badge on Avatar Ring -->
+  <circle cx="364" cy="280" r="24" fill="#FFFDF8" stroke="#B7CEC4" stroke-width="2"/>
+  <g transform="translate(364, 280) scale(0.68)">
+    
+    <g stroke="#2B4035" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#E6F0EC">
+      <ellipse cx="0" cy="12" rx="15" ry="5.5"/>
+      <ellipse cx="0" cy="2" rx="11.5" ry="4.5"/>
+      <ellipse cx="0" cy="-6" rx="7.5" ry="3.5"/>
+      <path d="M12 -14 C16 -10 15 -3 10 -1 C8 -6 9 -11 12 -14 Z" fill="#B5A18D" stroke="#2B4035" stroke-width="1.6"/>
+    </g>
+  
+  </g>
+
+  <!-- Skeleton Bars -->
+  <rect x="180" y="338" width="240" height="14" rx="7" fill="#C9DDD5"/>
+  <rect x="220" y="364" width="160" height="11" rx="5.5" fill="#DCEAE4"/>
+
+  <text x="300" y="408" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#2B4035">Therapist Avatar Placeholder</text>
+</svg>

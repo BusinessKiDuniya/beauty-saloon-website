@@ -86,15 +86,15 @@ export default function HomeLocationSection({ info, shortName }: HomeLocationSec
         {/* Image Side */}
         <div className="lg:col-span-5 relative min-h-[300px] lg:min-h-full">
           <Image
-            src="/images/massage_ayurvedic_spa.jpg"
-            alt={`${shortName} Welcoming Lounge`}
+            src="/images/demo-lookbook-sanctuary.svg"
+            alt={`${shortName} Welcoming Lounge Placeholder`}
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
-          <div className="absolute inset-0 bg-[#2B4035]/20 backdrop-blur-[1px]" />
-          <div className="absolute inset-0 flex items-center justify-center p-8 text-center text-[#FFFDF8]">
-            <div className="space-y-2 max-w-xs drop-shadow-md">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1E2D25]/85 via-[#1E2D25]/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-8 text-center text-[#FFFDF8]">
+            <div className="space-y-2 max-w-xs mx-auto drop-shadow-md">
               <div className="font-serif text-3xl font-medium">A Fume-Free Sanctuary</div>
               <p className="text-xs text-[#EDE7DD]">
                 Breathing ease with 100% non-toxic nail polish, organic botanical haircare, and serene ambient comfort.

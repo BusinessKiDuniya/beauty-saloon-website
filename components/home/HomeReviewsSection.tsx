@@ -1,6 +1,4 @@
 import React from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import TestimonialCard from "@/components/TestimonialCard";
 import { ClientReview } from "@/types";
@@ -29,16 +27,6 @@ export default function HomeReviewsSection({ reviews }: HomeReviewsSectionProps)
           {reviews.slice(1, 4).map((r) => (
             <TestimonialCard key={r.id} review={r} />
           ))}
-        </div>
-
-        <div className="text-center pt-4">
-          <Link
-            href="/reviews"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2B4035] hover:underline"
-          >
-            <span>Read more verified client stories</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </div>
     </section>

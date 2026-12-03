@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, RotateCcw, Calendar, Check, Star } from "lucide-react";
+import { ArrowRight, RotateCcw, Calendar } from "lucide-react";
+import { useClient } from "@/context/ClientContext";
 
 interface Recommendation {
   title: string;
@@ -18,6 +19,7 @@ interface Recommendation {
 export default function RitualFinder() {
   const [goal, setGoal] = useState<string | null>(null);
   const [priority, setPriority] = useState<string | null>(null);
+  const { openBookingModal } = useClient();
 
   const goalOptions = [
     { id: "hair", label: "Hair Color, Balayage or Cut", icon: "✨" },
@@ -49,8 +51,8 @@ export default function RitualFinder() {
         ];
       case "nails":
         return [
-          { id: "fast", label: "Non-toxic polish that dries rock-hard in 5 minutes (Dazzle Dry)" },
-          { id: "art", label: "Intricate hand-painted nail art & Apres Gel-X tips" },
+          { id: "fast", label: "Non-toxic polish that dries rock-hard in 5 minutes (9-Free)" },
+          { id: "art", label: "Intricate hand-painted nail art & soft Gel-X tips" },
           { id: "russian", label: "European/Russian dry cuticle detailing with durable gel" }
         ];
       case "lashes":
@@ -71,22 +73,22 @@ export default function RitualFinder() {
           title: "Customized Precision Haircut & Scalp Wash",
           category: "Hair Services",
           href: "/services/hair",
-          price: "$80 – $95",
+          price: "₹1,800 – ₹2,800",
           duration: "60 min",
           description: "Tailored to your natural wave, lifestyle, and facial structure. Includes organic wash, scalp massage, and blowout.",
           idealFor: "Anyone needing an intentional haircut that effortlessly grows out.",
-          stylistMatch: "Jessica De Somma or Billy Conklin"
+          stylistMatch: "Stylist Sample One or Stylist Sample Three"
         };
       }
       return {
-        title: "Full / Partial Balayage with Healing Color",
+        title: "Full / Partial Balayage with Healing Colour",
         category: "Hair Services",
         href: "/services/hair",
-        price: "$220 – $330",
+        price: "₹7,500 – ₹12,500",
         duration: "135 – 180 min",
-        description: "Dimensional lived-in blonding with L'ANZA Healing Color. Automatically includes toner, bond protector, and deep conditioning treatment.",
-        idealFor: "Sun-kissed, lived-in blonde with zero brassiness or damage.",
-        stylistMatch: "Master Stylist Jessica De Somma or Billy Conklin"
+        description: "Dimensional lived-in caramel or honey balayage with botanical colour. Automatically includes toner, bond protector, and deep conditioning masque.",
+        idealFor: "Sun-kissed, lived-in dimension with zero brassiness or damage.",
+        stylistMatch: "Stylist Sample One or Stylist Sample Three"
       };
     }
 
@@ -94,24 +96,24 @@ export default function RitualFinder() {
       if (priority === "sensitive") {
         return {
           title: "Intensive Healing Neem Facial",
-          category: "Ayurvedic Skincare",
+          category: "Botanical Skincare",
           href: "/services/skincare",
-          price: "$65 (30m) – $125 (50m)",
+          price: "₹2,500 (30m) – ₹4,200 (50m)",
           duration: "30 / 50 min",
-          description: "Infused with organic Neem ('the pharmacy tree') and soothing botanical oils to heal irritated, red, or reactive skin without aggressive peeling.",
+          description: "Infused with organic Neem and soothing botanical oils to calm irritated, red, or reactive skin without aggressive peeling.",
           idealFor: "Sensitive, easily flushed, or breakout-prone skin.",
-          stylistMatch: "Ashley Izaguirre or Erika Martinez"
+          stylistMatch: "Specialist Sample Two or Specialist Sample Five"
         };
       }
       return {
-        title: "Brightening Glow Facial with Kansa Wand",
-        category: "Ayurvedic Skincare",
+        title: "Kumkumadi Glow Facial with Kansa Wand",
+        category: "Botanical Skincare",
         href: "/services/skincare",
-        price: "$65 – $175",
+        price: "₹2,500 – ₹5,800",
         duration: "30 / 50 / 80 min",
-        description: "Deep hydration, botanical skin-illuminators, and traditional bronze Kansa wand massage to stimulate circulation and radiance.",
+        description: "Deep hydration, saffron Kumkumadi illuminators, and traditional bronze Kansa wand massage to stimulate circulation and radiance.",
         idealFor: "Dullness, uneven tone, and immediate pre-event glow.",
-        stylistMatch: "Ashley Izaguirre"
+        stylistMatch: "Specialist Sample Two"
       };
     }
 
@@ -121,47 +123,47 @@ export default function RitualFinder() {
           title: "Prenatal Nurturing Massage",
           category: "Therapeutic Massage",
           href: "/services/massage",
-          price: "$115",
+          price: "₹3,800",
           duration: "50 min",
-          description: "Administered by a licensed massage therapist who is also a certified doula. Supportive side-lying bolsters relieve lumbar and hip strain safely.",
-          idealFor: "Expectant mothers in any trimester seeking relief and connection.",
-          stylistMatch: "Cassandra Johnson (LMT & Doula)"
+          description: "Administered by a certified maternal care therapist. Supportive side-lying bolsters relieve lumbar and hip strain safely.",
+          idealFor: "Expectant mothers seeking calm relief and nurturing care.",
+          stylistMatch: "Therapist Sample Six (Spa & Maternal Specialist)"
         };
       }
       return {
-        title: "Signature Ayurveda Massage",
+        title: "Signature Abhyanga Spa Massage",
         category: "Therapeutic Massage",
         href: "/services/massage",
-        price: "$150",
+        price: "₹4,800",
         duration: "75 min",
-        description: "Personalized to balance your Dosha (Vata, Pitta, Kapha) with warm herbalized oils, Marma acupressure, and choice of hot stones or cupping.",
+        description: "Personalised relaxation with warm herbalized oils, acupressure, and choice of hot stones or cupping.",
         idealFor: "Whole-body nervous system grounding and stress dissolution.",
-        stylistMatch: "Cassandra Johnson"
+        stylistMatch: "Therapist Sample Six"
       };
     }
 
     if (goal === "nails") {
       if (priority === "art") {
         return {
-          title: "Full Apres Gel-X Set with Custom Nail Art",
+          title: "Full Soft Gel-X Set with Custom Nail Art",
           category: "Clean Nail Lounge",
           href: "/services/nails",
-          price: "$90 + Art ($5 – $35)",
+          price: "₹3,200 + Art (₹250 – ₹1,600)",
           duration: "90 – 120 min",
-          description: "Soft gel full extensions with zero acrylic odor or filing damage, combined with intricate hand-painted 3D art, chrome, or charms.",
-          idealFor: "Creative expression, trendy sets, and sensory-friendly appointments.",
-          stylistMatch: "Rhys Orion"
+          description: "Soft gel full extensions with zero acrylic odor or filing damage, combined with intricate hand-painted 3D art, chrome, or pearl accents.",
+          idealFor: "Creative expression, festive sets, and sensory-friendly appointments.",
+          stylistMatch: "Artist Sample Eight"
         };
       }
       return {
-        title: "Dazzle Dry 5-Minute Quick-Dry Manicure",
+        title: "9-Free 5-Minute Quick-Dry Manicure",
         category: "Clean Nail Lounge",
         href: "/services/nails",
-        price: "$45",
+        price: "₹1,400",
         duration: "45 min",
-        description: "9-Free clean polish that dries rock-hard in 5 minutes with no UV lamps. Wears chip-free for up to 3 weeks and removes with normal polish remover.",
+        description: "9-Free clean polish that dries rock-hard in 5 minutes with no UV lamps. Wears chip-free for up to 3 weeks and removes with gentle polish remover.",
         idealFor: "Natural nail health, zero smudging, and clean beauty lovers.",
-        stylistMatch: "Davina Hunter or Yvonne Renee"
+        stylistMatch: "Artist Sample Four or Stylist Sample Seven"
       };
     }
 
@@ -171,22 +173,22 @@ export default function RitualFinder() {
         title: "Lash Lift & Tint",
         category: "Lashes & Brows",
         href: "/services/lashes-brows-waxing",
-        price: "$110",
+        price: "₹3,200",
         duration: "60 min",
         description: "Elevates and curls your natural lashes for 6 to 8 weeks with deep black tint. Zero extensions or fills required.",
         idealFor: "Low-maintenance daily morning routine.",
-        stylistMatch: "Ashley Izaguirre"
+        stylistMatch: "Specialist Sample Two"
       };
     }
     return {
-      title: "Borboleta Hybrid Lash Full Set ($50 Off New Set)",
+      title: "Faux Mink Hybrid Lash Full Set (Sample Intro Offer)",
       category: "Lashes & Brows",
       href: "/services/lashes-brows-waxing",
-      price: "$200 ($150 with special)",
+      price: "₹5,800 (Sample Intro Rate Available)",
       duration: "135 min",
-      description: "Featherweight faux mink fans mixed with classic lashes using climate-resistant adhesive formulated for Colorado's dry air.",
+      description: "Featherweight faux mink fans mixed with classic lashes using humidity-balanced adhesive.",
       idealFor: "Full, fluttery wake-up-ready eyes.",
-      stylistMatch: "Ashley Izaguirre"
+      stylistMatch: "Specialist Sample Two"
     };
   };
 
@@ -322,14 +324,19 @@ export default function RitualFinder() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
-            <span
-              role="button"
-              aria-disabled="true"
-              className="px-6 py-2.5 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow pointer-events-auto select-none booking-disabled-cursor opacity-95"
-              title="Online appointment booking opening soon"
+            <button
+              type="button"
+              onClick={() =>
+                openBookingModal({
+                  service: goal === "lashes" ? "lashes-brows-waxing" : goal === "skin" ? "skincare" : goal || "hair",
+                  note: `Matched Ritual: ${recommendation.title}`
+                })
+              }
+              className="px-6 py-2.5 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow cursor-pointer transition-colors"
+              title="Open demo appointment request"
             >
               <Calendar className="w-3.5 h-3.5 text-[#B5A18D]" /> Book This Ritual Online
-            </span>
+            </button>
           </div>
         </div>
       )}

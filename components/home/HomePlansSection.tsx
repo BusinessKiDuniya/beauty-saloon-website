@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import MembershipCard from "@/components/MembershipCard";
-import { PranaPlan } from "@/types";
+import { SalonPlan } from "@/types";
 
 interface HomePlansSectionProps {
-  plans: PranaPlan[];
+  plans: SalonPlan[];
 }
 
 export default function HomePlansSection({ plans }: HomePlansSectionProps) {

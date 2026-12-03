@@ -3,8 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Leaf, ShieldCheck, Droplet, ArrowRight, CheckCircle2 } from "lucide-react";
-import BookButton from "@/components/BookButton";
+import { Sparkles, Leaf, ShieldCheck, Droplet, ArrowRight } from "lucide-react";
 
 export default function BotanicalAlchemy() {
   const [activeIngredient, setActiveIngredient] = useState(0);
@@ -20,7 +19,7 @@ export default function BotanicalAlchemy() {
       description:
         "Revered for thousands of years as the 'village pharmacy,' Neem cools reactive, red, or acne-prone complexions without stripping moisture. Used across our Ayurvedic Clarifying Facials and calming scalp washes.",
       servicesFeatured: ["Intensive Healing Neem Facial", "Scalp Detox Treatment"],
-      highlight: "Soothes Colorado dry-climate barrier sensitivity instantly."
+      highlight: "Soothes urban humidity and barrier sensitivity instantly."
     },
     {
       id: "gotu-kola",
@@ -42,7 +41,7 @@ export default function BotanicalAlchemy() {
       origin: "Fair-trade organic seed pressings",
       keyAction: "Lipid Barrier Sealing & UV Heat Protection",
       description:
-        "Rich in essential fatty acids (Omega 6 & 9) and natural antioxidants. Formulated in Surface Pure Color and L'ANZA Healing Color to replenish hair cuticle lipids during color processing, preventing frizz and brittleness.",
+        "Rich in essential fatty acids (Omega 6 & 9) and natural antioxidants. Blended into our botanical hair colour to replenish cuticle lipids during processing, preventing frizz and brittleness.",
       servicesFeatured: ["Custom Blonding & Balayage", "Restorative Botanical Hair Mask"],
       highlight: "Enables dimensional blonding while preserving 100% cuticle integrity."
     },
@@ -55,19 +54,19 @@ export default function BotanicalAlchemy() {
       keyAction: "Joint Lubrication & Deep Muscle Knot Dissolution",
       description:
         "An ancient formulation stewed slowly with ashwagandha, bala, ginger, and turmeric. Deeply penetrates tight neck, shoulder, and lumbar tissues to decompress stress and calm restless Vata energy.",
-      servicesFeatured: ["Signature Ayurveda Massage", "Holistic Enhancements ($25)"],
+      servicesFeatured: ["Signature Abhyanga Massage", "Holistic Enhancements (₹850)"],
       highlight: "Warm application melts chronic computer and desk tension."
     },
     {
       id: "dazzle-dry",
-      name: "Dazzle Dry 9-Free System",
+      name: "9-Free Quick-Dry Botanical System",
       sanskrit: "Shuddha ('Pure Chemistry')",
       badge: "CLEAN NAIL LOUNGE",
       origin: "Non-toxic bio-compatible clean cosmetic chemistry",
       keyAction: "Rock-Hard Cure in 5 Minutes (Zero UV/LED Lamps)",
       description:
-        "The gold standard in non-toxic nail care. Free from nitrocellulose, formaldehyde, toluene, and camphor. Dries 100% hard in 5 minutes via natural evaporation, wears chip-free for up to 3 weeks, and removes with gentle acetone.",
-      servicesFeatured: ["Dazzle Dry Manicure & Pedicure", "Ayurvedic Spa Nail Duo"],
+        "The gold standard in non-toxic nail care. Free from nitrocellulose, formaldehyde, toluene, and camphor. Sets 100% hard in 5 minutes via natural evaporation, wears chip-free for up to 3 weeks, and removes gently.",
+      servicesFeatured: ["9-Free Quick-Dry Manicure & Pedicure", "Ayurvedic Spa Nail Duo"],
       highlight: "100% fume-free application that respects natural nail keratin."
     }
   ];
@@ -120,8 +119,8 @@ export default function BotanicalAlchemy() {
           {/* Visual Side */}
           <div className="lg:col-span-5 relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden shadow-lg border border-[#3D5648]">
             <Image
-              src="/images/botanical_alchemy_herbs.jpg"
-              alt="Organic Botanical Salon Apothecary"
+              src="/images/demo-service-skincare.svg"
+              alt="Botanical Salon Apothecary Placeholder"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 40vw"

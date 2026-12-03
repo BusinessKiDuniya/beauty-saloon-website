@@ -31,8 +31,8 @@ export default function AboutHeroNarrative({ story, shortName, info }: AboutHero
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-12 sm:mt-16 items-center">
         <div className="md:col-span-7 relative h-[360px] sm:h-[480px] rounded-3xl overflow-hidden shadow-xl border border-[#EDE7DD]">
           <Image
-            src="/images/hero_wellness.jpg"
-            alt={`${shortName} Holistic Wellness Atmosphere`}
+            src="/images/demo-hero-salon.svg"
+            alt={`${shortName} Holistic Wellness Atmosphere Placeholder`}
             fill
             className="object-cover"
             priority
@@ -41,8 +41,8 @@ export default function AboutHeroNarrative({ story, shortName, info }: AboutHero
         </div>
         <div className="md:col-span-5 relative h-[320px] sm:h-[420px] rounded-3xl overflow-hidden shadow-lg border border-[#EDE7DD]">
           <Image
-            src={story?.founderImage || "/images/team_jessica.jpg"}
-            alt={story?.founderName || "Salon Founder"}
+            src={story?.founderImage || "/images/demo-avatar-hair.svg"}
+            alt={story?.founderName || "Founder Sample One"}
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 40vw"
@@ -50,10 +50,10 @@ export default function AboutHeroNarrative({ story, shortName, info }: AboutHero
           <div className="absolute inset-0 bg-gradient-to-t from-[#1E2D25]/70 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 text-[#FFFDF8]">
             <div className="text-xs uppercase tracking-widest text-[#B5A18D] font-semibold">
-              {story?.founderRole || "Founder & Artistic Director"}
+              {story?.founderRole || "Founder & Artistic Director (Sample)"}
             </div>
             <div className="font-serif text-2xl font-medium">
-              {story?.founderName || "Jessica De Somma"}
+              {story?.founderName || "Founder Sample One"}
             </div>
           </div>
         </div>

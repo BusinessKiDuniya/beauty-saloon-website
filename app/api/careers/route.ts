@@ -13,6 +13,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
     console.log("=== NEW CAREERS / BOOTH RENTAL APPLICATION ===", {
       name,
       email,
@@ -28,13 +35,13 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Thank you for your interest in joining Prana Beauty & Wellness. Jessica and our leadership team will review your application and get in touch!"
+        message: "Thank you for your interest in joining Demo Beauty Salon & Spa (Demo). Our sample leadership team will review your application and get in touch!"
       },
       { status: 200 }
     );
-  } catch (err: any) {
+  } catch {
     return NextResponse.json(
-      { error: "Error submitting application. Please email pranabeautyandwellness@gmail.com directly." },
+      { error: "Error submitting application. Please email hello@demosalon.example directly." },
       { status: 500 }
     );
   }

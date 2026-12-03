@@ -1,27 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import {
   Sparkles,
   Coffee,
   CheckCircle2,
-  HelpCircle,
   Calendar,
   Phone,
   ShieldCheck,
   HeartHandshake,
-  Car,
-  Clock,
   ArrowRight
 } from "lucide-react";
 import { businessInfo as fallbackBusinessInfo } from "@/data/siteData";
 import { useClient } from "@/context/ClientContext";
 
 export default function NewbieGuide() {
-  const { client } = useClient();
+  const { client, openBookingModal } = useClient();
   const [activeStep, setActiveStep] = useState(0);
+
+  const info = client?.businessInfo || fallbackBusinessInfo;
+  const founderFirst = client?.aboutStory?.founderName || "Founder Sample";
 
   const steps = [
     {
@@ -29,7 +27,7 @@ export default function NewbieGuide() {
       title: "Booking & Stylist Level",
       subtitle: "Transparent tiers that fit your budget & goals",
       description:
-        "Never feel intimidated by salon tiers! Level 1 stylists offer exceptional value and fresh mastery. Level 2 & 3 are experienced specialists with established blonding techniques. Level 4 (Master Stylist Jessica) brings Vidal Sassoon NYC educator-level expertise. All stylists share the same high standards and natural product lines.",
+        `Never feel intimidated by salon tiers! Level 1 stylists offer exceptional value and fresh mastery. Level 2 & 3 are experienced specialists with established balayage and dimensional colour techniques. Level 4 (Master Stylist ${founderFirst}) brings international educator-level expertise. All stylists share the same high standards and botanical product lines.`,
       tips: [
         "Unsure which level to pick? Select 'Any Available Artist' for maximum scheduling flexibility.",
         "Free consultations are gladly offered before any major color correction or extensions."
@@ -41,7 +39,7 @@ export default function NewbieGuide() {
       title: "Arrival & Welcome Tea",
       subtitle: "Stress-free parking & calm sanctuary atmosphere",
       description:
-        "We are located at 7475 E Arapahoe Rd with convenient free storefront parking right outside our entrance. When you arrive, be greeted by calming aromas and complimentary herbal tea. Our space is completely fume-free (we do not offer acrylics or dip), ensuring pure, breathable comfort.",
+        `We are located at ${info.address.street} in ${info.address.city} with convenient valet and storefront parking outside our entrance. When you arrive, be greeted by calming botanical aromas and complimentary herbal tea. Our space is completely fume-free (we do not offer harsh acrylics or dip powders), ensuring pure, breathable comfort.`,
       tips: [
         "Please arrive 5–10 minutes early to unwind and enjoy your welcoming tea.",
         "Sensory-friendly and quiet appointments are warmly supported upon request."
@@ -67,15 +65,15 @@ export default function NewbieGuide() {
       description:
         `Unlike salons that surprise you at checkout with extra fees for toner, blowdries, or bond protectors, ${client.shortName} includes toner, bond protection, and deep conditioning treatment in all highlighting and balayage packages.`,
       tips: [
-        "Dazzle Dry nail polish dries 100% hard in just 5 minutes without UV rays.",
-        "All salon waste is recycled through Green Circle Salons—your visit heals the planet too."
+        "9-Free quick-dry nail polish sets 100% hard in just 5 minutes without UV rays.",
+        "All salon foils, colour tubes, and organic waste are sorted and recycled sustainably."
       ],
       icon: CheckCircle2
     }
   ];
 
   const phone = client?.businessInfo?.phone || fallbackBusinessInfo.phone;
-  const cityState = `${client?.businessInfo?.address?.city || "Centennial"}, ${client?.businessInfo?.address?.state || "CO"}`;
+  const cityState = `${client?.businessInfo?.address?.city || "Sample City"}, ${client?.businessInfo?.address?.state || "Demo State"}`;
 
   return (
     <section className="bg-[#FFFDF8] rounded-3xl p-6 sm:p-10 lg:p-14 border border-[#EDE7DD] shadow-sm space-y-8">
@@ -94,19 +92,19 @@ export default function NewbieGuide() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <span
-            role="button"
-            aria-disabled="true"
-            className="px-5 py-2.5 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm pointer-events-auto select-none booking-disabled-cursor opacity-95"
-            title="Online appointment booking opening soon"
+          <button
+            type="button"
+            onClick={() => openBookingModal()}
+            className="px-5 py-2.5 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
+            title="Open demo booking request"
           >
             <Calendar className="w-3.5 h-3.5 text-[#B5A18D]" /> Book Your First Visit
-          </span>
+          </button>
           <a
             href={`tel:${phone}`}
             className="px-4 py-2.5 rounded-full bg-[#EDE7DD] text-[#292A27] text-xs font-semibold hover:bg-[#DACFC2] transition-colors"
           >
-            <Phone className="w-3 h-3 inline mr-1 text-[#2B4035]" /> Call/Text
+            <Phone className="w-3 h-3 inline mr-1 text-[#2B4035]" /> Call/WhatsApp
           </a>
         </div>
       </div>
@@ -116,7 +114,6 @@ export default function NewbieGuide() {
         {/* Step Buttons List (4 cols) */}
         <div className="lg:col-span-4 space-y-2">
           {steps.map((s, idx) => {
-            const Icon = s.icon;
             const isActive = activeStep === idx;
             return (
               <button

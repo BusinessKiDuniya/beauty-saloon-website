@@ -36,18 +36,18 @@ export default function StylistStructureSection({ shortName }: StylistStructureS
             {/* Quick Pricing Snippet */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
               <div className="bg-[#FFFDF8] p-3.5 rounded-xl border border-[#DACFC2]">
-                <div className="text-[11px] text-[#A8B39F] font-semibold uppercase">Color Touch Up</div>
-                <div className="text-base font-bold text-[#2B4035] mt-0.5">$95+</div>
+                <div className="text-[11px] text-[#A8B39F] font-semibold uppercase">Colour Touch Up</div>
+                <div className="text-base font-bold text-[#2B4035] mt-0.5">₹3,500+</div>
                 <div className="text-[10px] text-[#5C5E58]">Levels 1 – 4</div>
               </div>
               <div className="bg-[#FFFDF8] p-3.5 rounded-xl border border-[#DACFC2]">
                 <div className="text-[11px] text-[#A8B39F] font-semibold uppercase">Balayage / Light</div>
-                <div className="text-base font-bold text-[#2B4035] mt-0.5">$220+</div>
+                <div className="text-base font-bold text-[#2B4035] mt-0.5">₹7,500+</div>
                 <div className="text-[10px] text-[#5C5E58]">Includes Toner & Bond</div>
               </div>
               <div className="bg-[#FFFDF8] p-3.5 rounded-xl border border-[#DACFC2]">
                 <div className="text-[11px] text-[#A8B39F] font-semibold uppercase">Precision Haircut</div>
-                <div className="text-base font-bold text-[#2B4035] mt-0.5">$80+</div>
+                <div className="text-base font-bold text-[#2B4035] mt-0.5">₹1,800+</div>
                 <div className="text-[10px] text-[#5C5E58]">Scalp Wash & Blowout</div>
               </div>
             </div>
@@ -69,8 +69,8 @@ export default function StylistStructureSection({ shortName }: StylistStructureS
           <div className="lg:col-span-6 relative">
             <div className="relative h-[420px] sm:h-[480px] rounded-3xl overflow-hidden shadow-xl border border-[#DACFC2]">
               <Image
-                src="/images/stylist_precision_cut.jpg"
-                alt="Master Stylist Precision Haircut & Creative Color Artistry"
+                src="/images/demo-service-hair.svg"
+                alt="Precision Haircut & Creative Color Placeholder"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"

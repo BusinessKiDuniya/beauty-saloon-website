@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Check, Clock, User, ArrowRight, ShieldCheck, Heart } from "lucide-react";
+import { Sparkles, Check, Clock, User, ArrowRight } from "lucide-react";
 import BookButton from "@/components/BookButton";
+import { useClient } from "@/context/ClientContext";
 
 interface Transformation {
   id: string;
@@ -21,14 +22,15 @@ interface Transformation {
 
 export default function TransformationShowcase() {
   const [activeTab, setActiveTab] = useState("hair");
+  const { client } = useClient();
 
   const transformations: Record<string, Transformation> = {
     hair: {
       id: "hair",
       category: "Hair Artistry",
-      title: "Dimensional Honey Lived-In Balayage",
-      subtitle: "Customized formulation using L'ANZA Healing Color & bond fortification",
-      artist: "Jessica De Somma (Master Stylist Level 4)",
+      title: "Dimensional Honey & Caramel Lived-In Balayage",
+      subtitle: "Customised formulation using botanical colour & bond fortification",
+      artist: "Stylist Sample One (Master Stylist Level 4)",
       duration: "3.5 Hours",
       description:
         "Designed to grow out naturally for 4 to 6 months without harsh root lines. Every lightening formula is blended with bond protectors and finished with a restorative deep moisture bath.",
@@ -38,33 +40,33 @@ export default function TransformationShowcase() {
         "Gloss glaze toner (cancels brass, adds shine)",
         "Deep conditioning treatment & blowout finish"
       ],
-      image: "/images/balayage_hair_art.jpg",
+      image: "/images/demo-lookbook-balayage.svg",
       tag: "Signature Lived-In Color"
     },
     skincare: {
       id: "skincare",
-      category: "Ayurvedic Skincare",
+      category: "Botanical Skincare",
       title: "Sacred Bronze Kansa Radiance Ritual",
-      subtitle: "5,000-year-old healing metallurgy paired with organic Gotu Kola",
-      artist: "Ashley Izaguirre (Licensed Esthetician)",
+      subtitle: "Botanical metallurgy paired with organic Gotu Kola",
+      artist: "Specialist Sample Two (Lead Esthetician)",
       duration: "80 Minutes",
       description:
-        "The sacred bronze Kansa wand draws excess acidity and heat from facial tissue, activates Marma vitality points, and sculpts facial contours while botanical oils soothe sensitivity.",
+        "The sacred bronze Kansa wand draws excess acidity and heat from facial tissue, activates vitality points, and sculpts facial contours while botanical oils soothe sensitivity.",
       inclusions: [
-        "Dosha skin analysis (Vata, Pitta, or Kapha)",
+        "Skin type & balance analysis",
         "Gentle botanical enzyme purification",
         "Bronze Kansa wand lymphatic drainage",
         "Calming organic herbal masque & barrier seal"
       ],
-      image: "/images/ayurvedic_kansa_ritual.jpg",
+      image: "/images/demo-service-skincare.svg",
       tag: "Holistic Skin Revival"
     },
     nails: {
       id: "nails",
       category: "Clean Nail Lounge",
-      title: "Dazzle Dry 5-Minute Rock-Hard Manicure",
-      subtitle: "Clean 9-Free chemistry with European Russian cuticle detail",
-      artist: "Davina Hunter (Nail Wellness Specialist)",
+      title: "9-Free 5-Minute Quick-Dry Manicure",
+      subtitle: "Clean 9-Free chemistry with Russian dry cuticle detail",
+      artist: "Artist Sample Four (Nail Wellness Specialist)",
       duration: "50 Minutes",
       description:
         "Zero acrylic fumes, no aggressive drill filing, and no UV lamps required. Dries 100% rock-hard in exactly 5 minutes and wears chip-free for up to 3 weeks.",
@@ -74,25 +76,25 @@ export default function TransformationShowcase() {
         "9-Free non-toxic vitamin-infused polish",
         "100% hard dry in 5 mins (smudge-proof guarantee)"
       ],
-      image: "/images/clean_dazzle_manicure.jpg",
+      image: "/images/demo-service-nails.svg",
       tag: "Fume-Free Clean Nails"
     },
     bridal: {
       id: "bridal",
       category: "Bridal Sanctuary",
-      title: "Romantic Colorado Mountain Bridal Styling",
-      subtitle: "Intimate bridal party suite overlooking Arapahoe foothills",
-      artist: "Prana Master Bridal Team",
+      title: "Bridal Silk & Floral Styling Suite",
+      subtitle: `Private bridal suite in ${client.businessInfo.address.city} with fresh floral hair artistry`,
+      artist: `${client.shortName} Sample Bridal Team`,
       duration: "Full Morning Experience",
       description:
-        "Stress-free wedding morning pampering featuring soft textured boho updos, radiant climate-proof makeup, organic tea service, and private salon suite comfort.",
+        "Stress-free wedding morning pampering featuring fresh floral updos, draping, humidity-proof makeup, and herbal tea service.",
       inclusions: [
-        "Comprehensive preview trial & color consultation",
-        "High-definition climate-resistant makeup",
-        "Custom floral hairpiece / veil placement",
+        "Comprehensive preview trial & undertone match",
+        "High-definition humidity-resistant makeup",
+        "Fresh floral & accessory placement",
         "Complimentary herbal tea & bridal refreshments"
       ],
-      image: "/images/bridal_radiance_suite.jpg",
+      image: "/images/demo-service-bridal.svg",
       tag: "Wedding Day Glow"
     }
   };
@@ -111,7 +113,7 @@ export default function TransformationShowcase() {
             Real Transformations, Intentional Care
           </h2>
           <p className="text-xs sm:text-sm text-[#5C5E58] mt-1 max-w-xl">
-            Explore how our master artists blend science, ancient Ayurvedic herbs, and Vidal Sassoon precision to create effortless, healthy beauty.
+            Explore how our master artists blend hair science, classical Ayurvedic herbs, and architectural precision to create effortless, healthy beauty.
           </p>
         </div>
 

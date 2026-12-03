@@ -5,6 +5,7 @@ import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyQuickBooking from "@/components/StickyQuickBooking";
+import DemoBookingModal from "@/components/DemoBookingModal";
 import { ClientProvider } from "@/context/ClientContext";
 import { businessInfo } from "@/data/siteData";
 
@@ -23,51 +24,30 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.pranabeautyandwellnesssalon.com"),
   title: {
-    default: "Prana Beauty & Wellness Salon | Centennial, CO",
-    template: "%s | Prana Beauty & Wellness Salon"
+    default: "Demo Beauty Salon & Spa | Sample City",
+    template: "%s | Demo Beauty Salon & Spa"
   },
   description:
-    "Sophisticated, natural, and sustainable hair salon and holistic Ayurvedic spa in Centennial, Colorado. Balayage, precision cuts, Ayurvedic facials, therapeutic massage, clean Dazzle Dry nails, and lash extensions.",
+    "Sample placeholder beauty salon & spa template in Sample City. Dummy salon menu covering balayage, haircuts, botanical facials, therapeutic massage, clean nails, and lashes.",
   keywords: [
-    "hair salon Centennial CO",
-    "balayage Centennial",
-    "Ayurvedic spa Denver",
-    "organic hair color Centennial",
-    "Green Circle Salon Colorado",
-    "Dazzle Dry nails Centennial",
-    "lash extensions Centennial",
-    "prenatal massage Centennial",
-    "bridal hair and makeup Denver Tech Center"
+    "beauty salon template demo",
+    "hair salon and spa demo",
+    "balayage and botanical colour",
+    "clean manicure lounge",
+    "bridal hair and makeup demo"
   ],
-  authors: [{ name: "Jessica De Somma" }],
-  creator: "Prana Beauty and Wellness Salon",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://www.pranabeautyandwellnesssalon.com",
-    siteName: "Prana Beauty and Wellness Salon",
-    title: "Prana Beauty & Wellness Salon | Centennial, Colorado",
-    description:
-      "A modern organic luxury beauty and wellness sanctuary in Centennial, CO. Healing color, holistic facials, massage, non-toxic nails, and lash artistry.",
-    images: [
-      {
-        url: "/images/prana_logo.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Prana Beauty and Wellness Salon"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Prana Beauty & Wellness Salon",
-    description: "Modern organic luxury salon and holistic spa in Centennial, Colorado."
-  },
+  authors: [{ name: "Founder Sample One (Demo)" }],
+  creator: "Demo Beauty Salon & Spa",
   robots: {
-    index: true,
-    follow: true
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true
+    }
   }
 };
 
@@ -80,49 +60,37 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": ["BeautySalon", "HairSalon", "DaySpa"],
     "name": businessInfo.name,
-    "description": "Natural and sustainable hair salon and holistic Ayurvedic spa in Centennial, CO offering balayage, haircuts, facials, massage, clean nails, and lashes.",
-    "url": "https://www.pranabeautyandwellnesssalon.com",
-    "telephone": "+1-303-304-8077",
+    "description":
+      "Sample placeholder website for a beauty salon and wellness spa in Sample City offering balayage, haircuts, facials, massage, clean nails, and bridal styling.",
+    "telephone": businessInfo.displayPhone,
     "email": businessInfo.email,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "7475 E Arapahoe Rd. Ste #2",
-      "addressLocality": "Centennial",
-      "addressRegion": "CO",
-      "postalCode": "80112",
-      "addressCountry": "US"
+      "streetAddress": `${businessInfo.address.street}, ${businessInfo.address.suite}`,
+      "addressLocality": businessInfo.address.city,
+      "addressRegion": businessInfo.address.state,
+      "postalCode": businessInfo.address.zip,
+      "addressCountry": "XX"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 39.5956,
-      "longitude": -104.8967
+      "latitude": 0,
+      "longitude": 0
     },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Thursday", "Friday"],
+        "dayOfWeek": ["Sunday", "Monday", "Wednesday", "Thursday", "Friday", "Saturday"],
         "opens": "09:00",
-        "closes": "20:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Wednesday",
-        "opens": "10:00",
-        "closes": "20:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Saturday", "Sunday"],
-        "opens": "09:00",
-        "closes": "18:00"
+        "closes": "21:00"
       }
     ],
-    "priceRange": "$$",
-    "paymentAccepted": "Cash, Credit Card, Debit Card, Apple Pay",
+    "priceRange": "₹₹",
+    "paymentAccepted": "Cash, UPI, Credit Card, Debit Card",
     "founder": {
       "@type": "Person",
-      "name": "Jessica De Somma",
-      "jobTitle": "Owner & Master Hair Stylist"
+      "name": "Founder Sample One",
+      "jobTitle": "Founder & Master Hair Stylist (Sample)"
     }
   };
 
@@ -144,6 +112,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <StickyQuickBooking />
+          <DemoBookingModal />
         </ClientProvider>
       </body>
     </html>

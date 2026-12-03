@@ -36,7 +36,7 @@ export default function FounderJourney({ story, shortName, info }: FounderJourne
             </div>
             <div>
               <div className="font-serif text-lg font-medium text-[#292A27]">
-                {story?.founderName || "Jessica De Somma"}
+                {story?.founderName || "Founder Sample One"}
               </div>
               <div className="text-xs text-[#A8B39F]">
                 {story?.founderRole || "Owner & Master Stylist"}

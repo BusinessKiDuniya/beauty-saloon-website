@@ -6,6 +6,7 @@ export { default as StickyQuickBooking } from "./StickyQuickBooking";
 
 // UI Components
 export { default as BookButton } from "./BookButton";
+export { default as DemoBookingModal } from "./DemoBookingModal";
 export { default as SectionHeading } from "./SectionHeading";
 export * from "./SocialIcons";
 export { default as ClientDemoToolbar } from "./ClientDemoToolbar";

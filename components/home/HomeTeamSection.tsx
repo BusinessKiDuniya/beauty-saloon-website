@@ -14,9 +14,9 @@ export default function HomeTeamSection({ teamMembers, shortName }: HomeTeamSect
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="AUTHENTIC MASTERY"
-        title="Meet Our Dedicated Artists."
-        description="Experienced, licensed specialists in hair color, precision cuts, skincare, massage therapy, lash extensions, and clean nail artistry."
+        eyebrow="SAMPLE TEAM DIRECTORY"
+        title="Meet Our Sample Beauty Team."
+        description="Placeholder specialists in hair color, precision cuts, skincare, massage therapy, lash extensions, and clean nail artistry."
         align="split"
         action={
           <Link

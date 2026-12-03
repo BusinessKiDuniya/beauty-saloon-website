@@ -5,11 +5,11 @@ import { Sparkles, Leaf, Shield, Award, Droplets, HeartHandshake } from "lucide-
 
 export default function LuxuryMarquee() {
   const marqueeItems = [
-    { label: "L'ANZA HEALING COLOR", icon: Droplets },
+    { label: "AMMONIA-FREE BOTANICAL COLOUR", icon: Droplets },
     { label: "ORGANIC AYURVEDIC DOSHA CARE", icon: Leaf },
-    { label: "VIDAL SASSOON PRECISION", icon: Award },
-    { label: "9-FREE DAZZLE DRY POLISH", icon: Sparkles },
-    { label: "GREEN CIRCLE 95% RECYCLED", icon: Shield },
+    { label: "ARCHITECTURAL PRECISION CUTS", icon: Award },
+    { label: "9-FREE QUICK-DRY POLISH", icon: Sparkles },
+    { label: "ZERO-WASTE 95% RECYCLED", icon: Shield },
     { label: "DAVINES SUSTAINABLE BEAUTY", icon: Leaf },
     { label: "FUME-FREE CLEAN NAIL LOUNGE", icon: HeartHandshake },
     { label: "100% CRUELTY-FREE BOTANICALS", icon: Sparkles }

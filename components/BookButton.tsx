@@ -2,8 +2,7 @@
 
 import React from "react";
 import { Calendar } from "lucide-react";
-import { useClient } from "@/context/ClientContext";
-import { businessInfo as defaultBusinessInfo } from "@/data/siteData";
+import { useClient, BookingPrefill } from "@/context/ClientContext";
 
 interface BookButtonProps {
   className?: string;
@@ -12,6 +11,7 @@ interface BookButtonProps {
   showIcon?: boolean;
   onClick?: () => void;
   title?: string;
+  prefill?: BookingPrefill;
 }
 
 export default function BookButton({
@@ -20,71 +20,60 @@ export default function BookButton({
   children,
   showIcon = true,
   onClick,
-  title = "Online appointment booking opening soon"
+  title = "Open demo appointment request",
+  prefill
 }: BookButtonProps) {
-  const { client } = useClient();
-  const info = client?.businessInfo || defaultBusinessInfo;
-  const isBookingDisabled = info.isBookingDisabled ?? true;
+  const { client, openBookingModal } = useClient();
+  const info = client.businessInfo;
 
-  // Base styling for each visual variant
   const variantStyles = {
     primary:
-      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#2B4035] text-[#FFFDF8] font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md whitespace-nowrap",
+      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md whitespace-nowrap transition-all cursor-pointer",
     navbar:
-      "h-10 px-5 rounded-full bg-[#2B4035] text-[#FFFDF8] font-semibold text-xs whitespace-nowrap inline-flex items-center justify-center gap-2 shadow-sm shrink-0",
+      "h-10 px-5 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] font-semibold text-xs whitespace-nowrap inline-flex items-center justify-center gap-2 shadow-sm shrink-0 transition-all cursor-pointer",
     light:
-      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#EDE7DD] text-[#292A27] font-semibold text-sm sm:text-base flex items-center justify-center gap-2 border border-[#DACFC2]/60 whitespace-nowrap",
+      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#EDE7DD] hover:bg-[#DACFC2] text-[#292A27] font-semibold text-sm sm:text-base flex items-center justify-center gap-2 border border-[#DACFC2]/60 whitespace-nowrap transition-all cursor-pointer",
     white:
-      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FFFDF8] text-[#1E2D25] font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg whitespace-nowrap",
+      "px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FFFDF8] hover:bg-[#F8F6F1] text-[#1E2D25] font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg whitespace-nowrap transition-all cursor-pointer",
     outline:
-      "px-5 py-2.5 rounded-full border border-[#2B4035] text-[#2B4035] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap",
-    sm: "px-3.5 py-1.5 rounded-full bg-[#2B4035] text-[#FFFDF8] text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap shrink-0",
-    link: "text-xs font-semibold text-[#292A27] inline-flex items-center gap-1.5 whitespace-nowrap"
+      "px-5 py-2.5 rounded-full border border-[#2B4035] text-[#2B4035] hover:bg-[#2B4035] hover:text-[#FFFDF8] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-all cursor-pointer",
+    sm: "px-3.5 py-1.5 rounded-full bg-[#2B4035] hover:bg-[#1E2D25] text-[#FFFDF8] text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap shrink-0 transition-all cursor-pointer",
+    link: "text-xs font-semibold text-[#292A27] hover:text-[#2B4035] hover:underline inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
   };
 
   const chosenStyle = variantStyles[variant] || variantStyles.primary;
 
-  if (isBookingDisabled) {
-    // Non-clickable element: visible and beautifully styled, with clear disabled/not-allowed indicator
+  if (!info.isBookingDisabled && info.bookingUrl && info.bookingUrl !== "#") {
     return (
-      <span
-        role="button"
-        aria-disabled="true"
-        title={title}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-        }}
-        className={`${chosenStyle} pointer-events-auto select-none booking-disabled-cursor opacity-95 ${className}`}
+      <a
+        href={info.bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={`${chosenStyle} ${className}`}
       >
         {showIcon && (
-          <Calendar
-            className={`${
-              variant === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"
-            } ${variant === "white" ? "text-[#B5A18D]" : "text-[#B5A18D]"}`}
-          />
+          <Calendar className={`${variant === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"} text-[#B5A18D]`} />
         )}
         <span>{children || "Book an Appointment"}</span>
-      </span>
+      </a>
     );
   }
 
-  // Active clickable link (for when enabled)
   return (
-    <a
-      href={info.bookingUrl || "#"}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={onClick}
-      className={`${chosenStyle} hover:opacity-90 active:scale-98 transition-all ${className}`}
+    <button
+      type="button"
+      title={title}
+      onClick={() => {
+        if (onClick) onClick();
+        openBookingModal(prefill);
+      }}
+      className={`${chosenStyle} ${className}`}
     >
       {showIcon && (
-        <Calendar
-          className={`${variant === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"
-            } text-[#B5A18D]`}
-        />
+        <Calendar className={`${variant === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"} text-[#B5A18D]`} />
       )}
-      <span >{children || "Book an Appointment"}</span>
-    </a>
+      <span>{children || "Book an Appointment"}</span>
+    </button>
   );
 }

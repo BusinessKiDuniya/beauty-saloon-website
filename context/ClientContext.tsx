@@ -16,6 +16,13 @@ import {
   DEFAULT_CLIENT_ID
 } from "@/data/clients";
 
+export interface BookingPrefill {
+  service?: string;
+  artist?: string;
+  day?: string;
+  note?: string;
+}
+
 interface ClientContextType {
   client: ClientProfile;
   clientId: string;
@@ -23,6 +30,10 @@ interface ClientContextType {
   allClients: ReturnType<typeof getAllClients>;
   getShareUrl: (id?: string) => string;
   isCustomClient: boolean;
+  isBookingOpen: boolean;
+  bookingPrefill: BookingPrefill;
+  openBookingModal: (prefill?: BookingPrefill) => void;
+  closeBookingModal: () => void;
 }
 
 const ClientContext = createContext<ClientContextType>({
@@ -31,7 +42,11 @@ const ClientContext = createContext<ClientContextType>({
   setClient: () => {},
   allClients: getAllClients(),
   getShareUrl: () => "",
-  isCustomClient: false
+  isCustomClient: false,
+  isBookingOpen: false,
+  bookingPrefill: {},
+  openBookingModal: () => {},
+  closeBookingModal: () => {}
 });
 
 function ClientProviderInner({ children }: { children: React.ReactNode }) {
@@ -39,42 +54,37 @@ function ClientProviderInner({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // 1. Priority order for active client ID:
-  // URL param (?client=... or ?id=... or ?salon=...) -> localStorage -> DEFAULT_CLIENT_ID
   const urlParamClient =
     searchParams.get("client") ||
     searchParams.get("id") ||
     searchParams.get("salon");
 
-  const [activeId, setActiveId] = useState<string>(() => {
-    if (urlParamClient) return urlParamClient.toLowerCase();
+  const [storedId, setStoredId] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("active_salon_client_id");
-      if (stored) return stored;
+      return localStorage.getItem("active_salon_client_id") || DEFAULT_CLIENT_ID;
     }
     return DEFAULT_CLIENT_ID;
   });
 
-  // Sync state whenever the URL search param changes
-  useEffect(() => {
-    if (urlParamClient && urlParamClient.toLowerCase() !== activeId) {
-      const normalized = urlParamClient.toLowerCase();
-      setActiveId(normalized);
-      if (typeof window !== "undefined") {
-        localStorage.setItem("active_salon_client_id", normalized);
-      }
-    }
-  }, [urlParamClient, activeId]);
+  // Derive activeId directly from URL param first, avoiding synchronous setState in useEffect
+  const activeId = (urlParamClient || storedId || DEFAULT_CLIENT_ID).toLowerCase().trim();
 
-  // Method to programmatically switch client
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill>({});
+
+  // Sync external localStorage when URL param changes
+  useEffect(() => {
+    if (urlParamClient && typeof window !== "undefined") {
+      localStorage.setItem("active_salon_client_id", urlParamClient.toLowerCase().trim());
+    }
+  }, [urlParamClient]);
+
   const setClient = useCallback(
     (newId: string) => {
       const normalized = newId.toLowerCase().trim();
-      setActiveId(normalized);
+      setStoredId(normalized);
       if (typeof window !== "undefined") {
         localStorage.setItem("active_salon_client_id", normalized);
-
-        // Update URL query parameter smoothly without full reload
         const params = new URLSearchParams(window.location.search);
         params.set("client", normalized);
         const newUrl = `${pathname}?${params.toString()}`;
@@ -84,16 +94,23 @@ function ClientProviderInner({ children }: { children: React.ReactNode }) {
     [pathname, router]
   );
 
+  const openBookingModal = useCallback((prefill?: BookingPrefill) => {
+    setBookingPrefill(prefill || {});
+    setIsBookingOpen(true);
+  }, []);
+
+  const closeBookingModal = useCallback(() => {
+    setIsBookingOpen(false);
+  }, []);
+
   const client = getClient(activeId);
   const allClients = getAllClients();
 
-  // Helper to generate a direct shareable client URL
   const getShareUrl = useCallback(
     (id?: string) => {
       const targetId = id || activeId;
       if (typeof window !== "undefined") {
-        const origin = window.location.origin;
-        return `${origin}/?client=${targetId}`;
+        return `${window.location.origin}/?client=${targetId}`;
       }
       return `/?client=${targetId}`;
     },
@@ -108,7 +125,11 @@ function ClientProviderInner({ children }: { children: React.ReactNode }) {
         setClient,
         allClients,
         getShareUrl,
-        isCustomClient: activeId !== DEFAULT_CLIENT_ID
+        isCustomClient: activeId !== DEFAULT_CLIENT_ID,
+        isBookingOpen,
+        bookingPrefill,
+        openBookingModal,
+        closeBookingModal
       }}
     >
       {children}
@@ -127,7 +148,11 @@ export function ClientProvider({ children }: { children: React.ReactNode }) {
             setClient: () => {},
             allClients: getAllClients(),
             getShareUrl: () => "",
-            isCustomClient: false
+            isCustomClient: false,
+            isBookingOpen: false,
+            bookingPrefill: {},
+            openBookingModal: () => {},
+            closeBookingModal: () => {}
           }}
         >
           {children}
@@ -140,6 +165,5 @@ export function ClientProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useClient() {
-  const context = useContext(ClientContext);
-  return context;
+  return useContext(ClientContext);
 }

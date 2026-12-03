@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="cBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7F1EC"/>
+      <stop offset="100%" stop-color="#F2F7F4"/>
+    </linearGradient>
+    <filter id="cShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E2D25" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#cBg)"/>
+
+  <!-- White inner wireframe card (matching screenshot 3) -->
+  <rect x="140" y="48" width="520" height="290" rx="24" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.5" filter="url(#cShadow)"/>
+
+  <!-- Top eyebrow pill -->
+  <rect x="178" y="82" width="120" height="18" rx="9" fill="#DCEBE4"/>
+
+  <!-- Beauty salon emblem top right -->
+  <circle cx="604" cy="96" r="25" fill="#F2F7F4" stroke="#C5D9D0" stroke-width="1.5"/>
+  <g transform="translate(604, 96) scale(0.72)">
+    
+    <g stroke="#2B4035" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#E6F0EC">
+      <path d="M0 -16 C6 -8 8 2 0 11 C-8 2 -6 -8 0 -16 Z"/>
+      <path d="M0 11 C-9 9 -17 1 -15 -9 C-7 -6 -3 1 0 11 Z"/>
+      <path d="M0 11 C9 9 17 1 15 -9 C7 -6 3 1 0 11 Z"/>
+      <path d="M-12 15 Q0 19 12 15" fill="none"/>
+    </g>
+  
+  </g>
+
+  <!-- 3 Horizontal skeleton lines -->
+  <rect x="178" y="134" width="420" height="15" rx="7.5" fill="#C9DDD5"/>
+  <rect x="178" y="166" width="365" height="12" rx="6" fill="#DCEAE4"/>
+  <rect x="178" y="194" width="390" height="12" rx="6" fill="#DCEAE4"/>
+
+  <!-- Bottom CTA pill -->
+  <rect x="178" y="252" width="135" height="34" rx="17" fill="#DCEBE4"/>
+
+  <!-- Caption directly under card (kept cleanly above bottom overlay zone) -->
+  <text x="400" y="368" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#2B4035">Philosophy Visual Placeholder</text>
+</svg>

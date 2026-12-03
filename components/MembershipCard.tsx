@@ -1,20 +1,23 @@
 "use client";
 
 import React from "react";
-import { Check, Sparkles, Calendar, ArrowRight, ShieldCheck, RefreshCw } from "lucide-react";
-import { PranaPlan, businessInfo } from "@/data/siteData";
+import { Check, Sparkles, Calendar, ArrowRight, RefreshCw } from "lucide-react";
+import { SalonPlan } from "@/data/siteData";
+import { useClient } from "@/context/ClientContext";
 
 interface MembershipCardProps {
-  plan: PranaPlan;
+  plan: SalonPlan;
   isFeatured?: boolean;
 }
 
 export default function MembershipCard({ plan, isFeatured = false }: MembershipCardProps) {
+  const { client, openBookingModal } = useClient();
+  const shortName = client?.shortName || "Demo Salon";
   return (
     <div
       className={`rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between transition-all duration-300 relative ${
         isFeatured
-          ? "bg-[#2B4035] text-[#FFFDF8] shadow-2xl border-2 border-[#A8B39F]/50 scale-[1.02]"
+          ? "bg-[#2B4035] text-[#FFFDF8] shadow-2xl border-2 border-[#A8B39F]/50 lg:scale-[1.02]"
           : "bg-[#FFFDF8] text-[#292A27] shadow-sm hover:shadow-lg border border-[#EDE7DD]"
       }`}
     >
@@ -38,7 +41,7 @@ export default function MembershipCard({ plan, isFeatured = false }: MembershipC
               isFeatured ? "text-[#A8B39F]" : "text-[#B5A18D]"
             }`}
           >
-            Prana Wellness Membership
+            {shortName} Wellness Membership
           </span>
           <h3
             className={`font-serif text-3xl sm:text-4xl font-medium mt-1 ${
@@ -141,11 +144,11 @@ export default function MembershipCard({ plan, isFeatured = false }: MembershipC
 
       {/* CTA Button */}
       <div className="pt-8">
-        <span
-          role="button"
-          aria-disabled="true"
-          title="Online enrollment opening soon"
-          className={`w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm pointer-events-auto select-none booking-disabled-cursor opacity-95 ${
+        <button
+          type="button"
+          onClick={() => openBookingModal({ note: `Membership Inquiry: ${plan.name} (${plan.price}/mo)` })}
+          title="Open demo membership enrollment preview"
+          className={`w-full py-3.5 px-6 rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-opacity hover:opacity-90 ${
             isFeatured
               ? "bg-[#FFFDF8] text-[#1E2D25]"
               : "bg-[#2B4035] text-[#FFFDF8]"
@@ -154,9 +157,9 @@ export default function MembershipCard({ plan, isFeatured = false }: MembershipC
           <Calendar className="w-4 h-4 text-[#B5A18D]" />
           <span>Enroll in {plan.name}</span>
           <ArrowRight className="w-3.5 h-3.5 ml-1" />
-        </span>
+        </button>
         <div className="text-center text-[11px] mt-2 opacity-70">
-          Cancel anytime • No long-term lock-in • Credits never expire
+          All INR rates inclusive of GST • Cancel anytime • Credits never expire
         </div>
       </div>
     </div>

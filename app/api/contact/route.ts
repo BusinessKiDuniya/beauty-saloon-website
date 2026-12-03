@@ -14,7 +14,14 @@ export async function POST(request: Request) {
       );
     }
 
-    // In production, send email to pranabeautyandwellness@gmail.com
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    // Demo endpoint — contact email: hello@demosalon.example
     console.log("=== NEW CONTACT INQUIRY RECEIVED ===", {
       name,
       email,
@@ -27,13 +34,13 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         success: true,
-        message: "Thank you for reaching out to Prana Beauty & Wellness. A team member will contact you shortly."
+        message: "Thank you for reaching out to Demo Beauty Salon & Spa (Demo). A team member will contact you shortly."
       },
       { status: 200 }
     );
-  } catch (err: any) {
+  } catch {
     return NextResponse.json(
-      { error: "Internal server error. Please try again or call (303) 304-8077." },
+      { error: "Internal server error. Please try again or call +91 83840 67060." },
       { status: 500 }
     );
   }
